@@ -1,0 +1,3163 @@
+{
+  "common": {
+    "author": "Benaissa BOUBKER",
+    "date": "Novembre 2026",
+    "statuses": [
+      "À qualifier",
+      "Planifié",
+      "En cours",
+      "Bloqué",
+      "En revue",
+      "Clôturé"
+    ],
+    "priorities": [
+      "P1 — Critique",
+      "P2 — Élevée",
+      "P3 — Modérée",
+      "P4 — Faible"
+    ],
+    "rules": [
+      "Un identifiant stable relie la fiche, le tableur, la décision et la preuve.",
+      "Chaque action possède un responsable, une prochaine étape, une échéance et une preuve de clôture.",
+      "Les exemples des tableurs sont fictifs et portent le préfixe EXEMPLE ; ils peuvent être supprimés après lecture.",
+      "Les seuils, priorités et délais sont des conventions internes à adapter, et non des normes universelles.",
+      "Aucun secret, mot de passe, jeton ou clé privée ne doit être saisi dans les documents ou tableurs.",
+      "Une clôture décrit un résultat vérifié ; elle ne repose pas uniquement sur une déclaration d’avancement."
+    ]
+  },
+  "kits": [
+    {
+      "key": "decideurs",
+      "title": "Boîte d’outils des décideurs",
+      "subtitle": "Arbitrer les risques, les investissements et la résilience du SI",
+      "audience": "Dirigeants, membres du comité de direction et sponsors de projets",
+      "color": "2A3764",
+      "intro": "Ce volet aide la direction à décider avec des faits traçables et à suivre les résultats après l’arbitrage. Il ne remplace ni l’analyse financière, ni l’avis juridique, ni la validation métier : il rend leurs contributions visibles et révisables.",
+      "deployment": [
+        [
+          "Jours 1 à 30",
+          "Valider les services critiques, nommer les propriétaires de risques et ouvrir le journal des décisions."
+        ],
+        [
+          "Jours 31 à 60",
+          "Comparer les investissements prioritaires, tester leur sensibilité et exercer une décision de crise."
+        ],
+        [
+          "Jours 61 à 90",
+          "Installer la revue de valeur, les seuils de réexamen et la cadence de direction durable."
+        ]
+      ],
+      "tools": [
+        {
+          "id": "D01",
+          "title": "Cartographier les services critiques",
+          "purpose": "Relier chaque service métier à ses impacts, à ses responsables et à ses dépendances techniques.",
+          "trigger": "Lancement du pilotage, arrivée d’un dirigeant, revue annuelle ou changement majeur.",
+          "owner": "Sponsor de direction avec les propriétaires métier",
+          "frequency": "Semestrielle et après changement majeur",
+          "inputs": [
+            "Organigramme et processus métier",
+            "Liste des applications et contrats",
+            "Retours d’incidents et modes dégradés"
+          ],
+          "steps": [
+            "Réunir les propriétaires métier et techniques.",
+            "Décrire les utilisateurs, horaires, pics et impacts à plusieurs horizons.",
+            "Valider RTO, RPO, disponibilité et mode dégradé sans les déduire de la seule technique.",
+            "Recenser les dépendances et les suppléants.",
+            "Faire approuver la criticité et programmer la revue."
+          ],
+          "outputs": [
+            "Cartographie des services",
+            "Propriétaires et suppléants nommés",
+            "Objectifs de continuité validés"
+          ],
+          "evidence": [
+            "Fiche de service approuvée",
+            "Compte rendu de l’atelier de criticité",
+            "Lien vers les dépendances et le dernier test"
+          ],
+          "kpis": [
+            "Couverture des services : services dotés d’une fiche validée / services recensés.",
+            "Fraîcheur : fiches relues dans le délai interne / fiches validées.",
+            "Préparation : services critiques avec test de reprise exploitable / services critiques."
+          ],
+          "checks": [
+            "Le responsable et le suppléant sont identifiés.",
+            "La prochaine revue est datée et les actions en retard ont un propriétaire.",
+            "La preuve est consultable sans contenir de secret, de mot de passe ou de clé privée."
+          ],
+          "sheet": "02_Services",
+          "chapter": "Chapitres 1 et 7",
+          "template": [
+            [
+              "Identification",
+              "Service, propriétaire métier, responsable technique et suppléants"
+            ],
+            [
+              "Impacts",
+              "Conséquences après une heure, une journée et une semaine"
+            ],
+            [
+              "Continuité",
+              "RTO, RPO, disponibilité et mode dégradé validés"
+            ],
+            [
+              "Dépendances",
+              "Applications, données, identités, réseau, contrats et certificats"
+            ],
+            [
+              "Revue",
+              "Dernier test, risque résiduel, action et prochaine échéance"
+            ]
+          ],
+          "example": "Exemple fictif : le service « Facturation » est rattaché à un propriétaire métier, à une équipe technique et à un prestataire ; le mode dégradé et le dernier test sont datés.",
+          "level": "Essentiel",
+          "duration": "45 à 60 min",
+          "participants": "Sponsor, propriétaires métier et responsable SI ; fonctions finance ou juridique selon le sujet.",
+          "related": [
+            "D02",
+            "D08",
+            "T01"
+          ],
+          "mistakes": [
+            "Démarrer sans réunir ni vérifier : Organigramme et processus métier ; Liste des applications et contrats.",
+            "Multiplier les statuts ou les commentaires sans actualiser le responsable, la prochaine étape et l’échéance.",
+            "Clôturer sans rendre consultable cette preuve : Fiche de service approuvée."
+          ]
+        },
+        {
+          "id": "D02",
+          "title": "Tenir le registre des risques SI",
+          "purpose": "Transformer les préoccupations techniques en scénarios compréhensibles, arbitrables et suivis.",
+          "trigger": "Après un audit, un incident, une décision d’architecture ou une revue de direction.",
+          "owner": "Responsable des risques SI ou sponsor désigné",
+          "frequency": "Mensuelle pour les risques élevés, trimestrielle pour les autres",
+          "inputs": [
+            "Constats d’audit et incidents",
+            "Cartographie des services",
+            "Évaluations de vraisemblance et d’impact documentées"
+          ],
+          "steps": [
+            "Décrire un événement, sa cause, le service touché et la conséquence.",
+            "Noter les hypothèses et leur niveau de confiance.",
+            "Choisir un traitement : réduire, transférer, éviter ou accepter.",
+            "Nommer le propriétaire du risque et celui de l’action.",
+            "Réévaluer le risque résiduel à partir des preuves."
+          ],
+          "outputs": [
+            "Registre priorisé",
+            "Décisions de traitement",
+            "Exceptions et acceptations datées"
+          ],
+          "evidence": [
+            "Justificatif de l’évaluation",
+            "Décision du propriétaire du risque",
+            "Preuves de réduction ou d’acceptation"
+          ],
+          "kpis": [
+            "Traitement : risques avec action active / risques ouverts.",
+            "Retard : actions échues non clôturées / actions ouvertes.",
+            "Acceptation : risques acceptés avec échéance de réexamen / risques acceptés."
+          ],
+          "checks": [
+            "Le responsable et le suppléant sont identifiés.",
+            "La prochaine revue est datée et les actions en retard ont un propriétaire.",
+            "La preuve est consultable sans contenir de secret, de mot de passe ou de clé privée."
+          ],
+          "sheet": "03_Risques",
+          "chapter": "Chapitres 2, 8 et 15",
+          "template": [
+            [
+              "Scénario",
+              "Cause, événement redouté, service et conséquence"
+            ],
+            [
+              "Évaluation",
+              "Vraisemblance, impact, hypothèses et confiance"
+            ],
+            [
+              "Traitement",
+              "Stratégie, action, responsable et échéance"
+            ],
+            [
+              "Risque résiduel",
+              "Nouvelle évaluation et justification"
+            ],
+            [
+              "Gouvernance",
+              "Propriétaire, décision, preuve et prochaine revue"
+            ]
+          ],
+          "example": "Exemple fictif : l’indisponibilité d’un service de paiement est évaluée à partir d’un scénario de perte d’identité, sans présenter le score comme une probabilité statistique.",
+          "level": "Essentiel",
+          "duration": "30 à 45 min",
+          "participants": "Sponsor, propriétaires métier et responsable SI ; fonctions finance ou juridique selon le sujet.",
+          "related": [
+            "D03",
+            "D08",
+            "T06"
+          ],
+          "mistakes": [
+            "Démarrer sans réunir ni vérifier : Constats d’audit et incidents ; Cartographie des services.",
+            "Multiplier les statuts ou les commentaires sans actualiser le responsable, la prochaine étape et l’échéance.",
+            "Clôturer sans rendre consultable cette preuve : Justificatif de l’évaluation."
+          ]
+        },
+        {
+          "id": "D03",
+          "title": "Conduire le comité de direction SI",
+          "purpose": "Faire du comité une instance de décision plutôt qu’une succession de présentations techniques.",
+          "trigger": "Revue périodique de la performance, des risques et des investissements.",
+          "owner": "Dirigeant sponsor ; secrétariat assuré par le responsable SI",
+          "frequency": "Mensuelle au lancement puis trimestrielle si le dispositif est stable",
+          "inputs": [
+            "Tableau de bord daté",
+            "Registre des risques et actions",
+            "Décisions à arbitrer et leur dossier"
+          ],
+          "steps": [
+            "Publier l’ordre du jour et les données avant la réunion.",
+            "Commencer par les décisions attendues et les écarts.",
+            "Examiner les incidents, risques, coûts et engagements fournisseurs.",
+            "Tracer chaque décision, ses conditions et son propriétaire.",
+            "Vérifier en ouverture les décisions précédentes."
+          ],
+          "outputs": [
+            "Compte rendu de décisions",
+            "Plan d’actions actualisé",
+            "Questions sans réponse explicitement affectées"
+          ],
+          "evidence": [
+            "Ordre du jour",
+            "Support daté",
+            "Décisions signées ou approuvées dans l’outil de suivi"
+          ],
+          "kpis": [
+            "Décisions abouties : décisions closes dans le délai / décisions échues.",
+            "Préparation : points accompagnés d’un dossier complet / points à l’ordre du jour.",
+            "Suivi : actions clôturées avec preuve / actions clôturées."
+          ],
+          "checks": [
+            "Le responsable et le suppléant sont identifiés.",
+            "La prochaine revue est datée et les actions en retard ont un propriétaire.",
+            "La preuve est consultable sans contenir de secret, de mot de passe ou de clé privée."
+          ],
+          "sheet": "08_Revue_Direction",
+          "chapter": "Chapitres 1, 2 et 15",
+          "template": [
+            [
+              "Point",
+              "Sujet, faits, tendance et impact métier"
+            ],
+            [
+              "Attente",
+              "Décision, information ou validation"
+            ],
+            [
+              "Options",
+              "Solutions comparées et statu quo"
+            ],
+            [
+              "Décision",
+              "Choix, conditions, responsable et date d’effet"
+            ],
+            [
+              "Suivi",
+              "Indicateur de résultat, preuve et revue"
+            ]
+          ],
+          "example": "Exemple fictif : le comité ne valide pas « migration Cloud » en général ; il statue sur une vague, un budget maximal, des critères de retour arrière et une date de revue.",
+          "level": "Intermédiaire",
+          "duration": "45 à 60 min",
+          "participants": "Sponsor, propriétaires métier et responsable SI ; fonctions finance ou juridique selon le sujet.",
+          "related": [
+            "D04",
+            "D07",
+            "M05"
+          ],
+          "mistakes": [
+            "Démarrer sans réunir ni vérifier : Tableau de bord daté ; Registre des risques et actions.",
+            "Multiplier les statuts ou les commentaires sans actualiser le responsable, la prochaine étape et l’échéance.",
+            "Clôturer sans rendre consultable cette preuve : Ordre du jour."
+          ]
+        },
+        {
+          "id": "D04",
+          "title": "Formaliser une décision d’architecture ou d’investissement",
+          "purpose": "Conserver les options, hypothèses et conditions qui rendent une décision révisable.",
+          "trigger": "Choix d’hébergement, renouvellement, migration, infogérance ou investissement significatif.",
+          "owner": "Sponsor de la décision",
+          "frequency": "À chaque décision puis aux événements déclencheurs",
+          "inputs": [
+            "Besoin métier et contraintes",
+            "Options dont le statu quo",
+            "Coûts, risques, compétences et conditions de sortie"
+          ],
+          "steps": [
+            "Écrire la question à trancher et le périmètre.",
+            "Comparer les options sur les mêmes hypothèses.",
+            "Distinguer faits, estimations et validations à obtenir.",
+            "Acter le choix, le risque résiduel et les conditions de succès.",
+            "Planifier une revue et des déclencheurs de réexamen."
+          ],
+          "outputs": [
+            "Fiche de décision approuvée",
+            "Conditions de mise en œuvre",
+            "Calendrier de réexamen"
+          ],
+          "evidence": [
+            "Hypothèses et comparaisons",
+            "Validation du sponsor",
+            "Résultats du pilote ou de la revue"
+          ],
+          "kpis": [
+            "Traçabilité : décisions avec options et hypothèses / décisions enregistrées.",
+            "Révision : décisions relues à temps / décisions arrivées à échéance.",
+            "Valeur : décisions closes avec revue de résultat / décisions closes."
+          ],
+          "checks": [
+            "Le responsable et le suppléant sont identifiés.",
+            "La prochaine revue est datée et les actions en retard ont un propriétaire.",
+            "La preuve est consultable sans contenir de secret, de mot de passe ou de clé privée."
+          ],
+          "sheet": "04_Decisions",
+          "chapter": "Chapitres 3, 5, 11 et 12",
+          "template": [
+            [
+              "Objet",
+              "Question, périmètre, sponsor et date"
+            ],
+            [
+              "Options",
+              "Statu quo et solutions étudiées"
+            ],
+            [
+              "Hypothèses",
+              "Charge, coûts, compétences, durée et incertitudes"
+            ],
+            [
+              "Choix",
+              "Motif, conditions, risque résiduel et exceptions"
+            ],
+            [
+              "Révision",
+              "Indicateurs, échéance et événements déclencheurs"
+            ]
+          ],
+          "example": "Exemple fictif : une décision de renouvellement d’hyperviseur conserve le coût de sortie, les compétences disponibles et le résultat d’un pilote comme conditions de révision.",
+          "level": "Intermédiaire",
+          "duration": "60 à 90 min",
+          "participants": "Sponsor, propriétaires métier et responsable SI ; fonctions finance ou juridique selon le sujet.",
+          "related": [
+            "D05",
+            "D06",
+            "M01"
+          ],
+          "mistakes": [
+            "Démarrer sans réunir ni vérifier : Besoin métier et contraintes ; Options dont le statu quo.",
+            "Multiplier les statuts ou les commentaires sans actualiser le responsable, la prochaine étape et l’échéance.",
+            "Clôturer sans rendre consultable cette preuve : Hypothèses et comparaisons."
+          ]
+        },
+        {
+          "id": "D05",
+          "title": "Construire un business case et un TCO comparable",
+          "purpose": "Comparer les options sur un périmètre complet, sans confondre économie, capacité libérée et risque réduit.",
+          "trigger": "Préparation budgétaire ou arbitrage entre plusieurs solutions.",
+          "owner": "Sponsor avec le responsable financier et le responsable SI",
+          "frequency": "À chaque dossier puis revue après mise en œuvre",
+          "inputs": [
+            "Inventaire des coûts actuels",
+            "Hypothèses de volume et de durée",
+            "Coûts de transition, d’exploitation et de sortie"
+          ],
+          "steps": [
+            "Fixer une durée et un périmètre identiques pour toutes les options.",
+            "Ventiler coûts initiaux, récurrents, internes, transition et sortie.",
+            "Documenter les hypothèses et leur source interne.",
+            "Isoler les bénéfices conditionnels des économies contractualisées.",
+            "Prévoir une revue des coûts et bénéfices réellement observés."
+          ],
+          "outputs": [
+            "Modèle TCO",
+            "Business case documenté",
+            "Base de comparaison pour le suivi de valeur"
+          ],
+          "evidence": [
+            "Hypothèses datées",
+            "Devis et grilles internes",
+            "Rapprochement avec les coûts réels"
+          ],
+          "kpis": [
+            "Écart budgétaire : coût réel moins coût prévu, commenté par cause.",
+            "Couverture : catégories de coûts documentées / catégories applicables.",
+            "Réalisation : bénéfices vérifiés / bénéfices prévus, sans assimiler risque évité et trésorerie."
+          ],
+          "checks": [
+            "Le responsable et le suppléant sont identifiés.",
+            "La prochaine revue est datée et les actions en retard ont un propriétaire.",
+            "La preuve est consultable sans contenir de secret, de mot de passe ou de clé privée."
+          ],
+          "sheet": "05_Investissements",
+          "chapter": "Chapitre 12",
+          "template": [
+            [
+              "Périmètre",
+              "Services, utilisateurs, sites, durée et hypothèses communes"
+            ],
+            [
+              "Coûts",
+              "Initial, récurrent, interne, transition et sortie"
+            ],
+            [
+              "Bénéfices",
+              "Économies, capacité, qualité et réduction de risque distingués"
+            ],
+            [
+              "Sensibilité",
+              "Variables qui peuvent changer la conclusion"
+            ],
+            [
+              "Suivi",
+              "Réel, prévision, écart, explication et action"
+            ]
+          ],
+          "example": "Exemple fictif : deux options sont comparées sur trois ans avec les mêmes charges ; les heures internes et la réversibilité restent visibles même si elles ne sont pas facturées séparément.",
+          "level": "Intermédiaire",
+          "duration": "45 à 60 min",
+          "participants": "Sponsor, propriétaires métier et responsable SI ; fonctions finance ou juridique selon le sujet.",
+          "related": [
+            "D06",
+            "D12",
+            "M10"
+          ],
+          "mistakes": [
+            "Démarrer sans réunir ni vérifier : Inventaire des coûts actuels ; Hypothèses de volume et de durée.",
+            "Multiplier les statuts ou les commentaires sans actualiser le responsable, la prochaine étape et l’échéance.",
+            "Clôturer sans rendre consultable cette preuve : Hypothèses datées."
+          ]
+        },
+        {
+          "id": "D06",
+          "title": "Tester la sensibilité avant d’engager le budget",
+          "purpose": "Identifier les hypothèses capables de renverser la décision et définir des garde-fous.",
+          "trigger": "Business case comportant des volumes, prix, délais ou bénéfices incertains.",
+          "owner": "Sponsor du dossier avec le contrôle de gestion",
+          "frequency": "Avant arbitrage et lors d’un écart significatif",
+          "inputs": [
+            "Modèle TCO",
+            "Hypothèses centrales",
+            "Bornes internes réalistes et justifiées"
+          ],
+          "steps": [
+            "Choisir les variables réellement incertaines.",
+            "Définir un scénario prudent, central et tendu sans le présenter comme une prévision.",
+            "Recalculer le résultat et le délai de récupération.",
+            "Repérer les conditions de non-rentabilité ou d’impossibilité opérationnelle.",
+            "Joindre les seuils de revue à la décision."
+          ],
+          "outputs": [
+            "Trois scénarios commentés",
+            "Variables critiques",
+            "Seuils internes de réexamen"
+          ],
+          "evidence": [
+            "Table des hypothèses",
+            "Calculs conservés",
+            "Commentaire de la décision"
+          ],
+          "kpis": [
+            "Robustesse : variables critiques testées / variables incertaines.",
+            "Suivi : scénarios revus après disponibilité du réel / scénarios engagés.",
+            "Décision : seuils associés à une action / seuils définis."
+          ],
+          "checks": [
+            "Le responsable et le suppléant sont identifiés.",
+            "La prochaine revue est datée et les actions en retard ont un propriétaire.",
+            "La preuve est consultable sans contenir de secret, de mot de passe ou de clé privée."
+          ],
+          "sheet": "06_Scenarios_Cout",
+          "chapter": "Chapitre 12",
+          "template": [
+            [
+              "Variable",
+              "Hypothèse centrale, borne prudente, borne tendue et justification"
+            ],
+            [
+              "Résultat",
+              "TCO, économie conditionnelle et délai de récupération"
+            ],
+            [
+              "Influence",
+              "Effet de la variation sur la conclusion"
+            ],
+            [
+              "Garde-fou",
+              "Seuil interne, action et responsable"
+            ],
+            [
+              "Revue",
+              "Date et données réelles à comparer"
+            ]
+          ],
+          "example": "Exemple fictif : la hausse du volume de données et l’allongement du projet sont testés séparément puis ensemble ; la décision précise le seuil qui impose une nouvelle revue.",
+          "level": "Avancé",
+          "duration": "30 à 45 min",
+          "participants": "Sponsor, propriétaires métier et responsable SI ; fonctions finance ou juridique selon le sujet.",
+          "related": [
+            "D05",
+            "D11",
+            "M10"
+          ],
+          "mistakes": [
+            "Démarrer sans réunir ni vérifier : Modèle TCO ; Hypothèses centrales.",
+            "Multiplier les statuts ou les commentaires sans actualiser le responsable, la prochaine étape et l’échéance.",
+            "Clôturer sans rendre consultable cette preuve : Table des hypothèses."
+          ]
+        },
+        {
+          "id": "D07",
+          "title": "Gouverner les acceptations de risque et les exceptions",
+          "purpose": "Rendre visibles les écarts acceptés, leur durée, leurs compensations et leur propriétaire.",
+          "trigger": "Impossibilité temporaire d’appliquer une politique interne ou de traiter un risque dans le délai prévu.",
+          "owner": "Propriétaire métier du risque",
+          "frequency": "À chaque exception et à son échéance",
+          "inputs": [
+            "Politique interne applicable",
+            "Analyse du scénario et des impacts",
+            "Mesures compensatoires proposées"
+          ],
+          "steps": [
+            "Décrire précisément l’écart et son périmètre.",
+            "Évaluer le risque résiduel avec les mesures compensatoires.",
+            "Fixer une durée et une issue : traitement, renouvellement motivé ou arrêt.",
+            "Obtenir l’accord du niveau d’autorité défini en interne.",
+            "Réexaminer avant expiration et conserver la décision."
+          ],
+          "outputs": [
+            "Registre des exceptions",
+            "Acceptations limitées dans le temps",
+            "Plan de remise en conformité"
+          ],
+          "evidence": [
+            "Motif et périmètre",
+            "Validation du propriétaire",
+            "Preuve des mesures compensatoires"
+          ],
+          "kpis": [
+            "Expiration : exceptions expirées non réexaminées.",
+            "Compensation : exceptions avec contrôle compensatoire testé / exceptions actives.",
+            "Sortie : exceptions closes par traitement / exceptions closes."
+          ],
+          "checks": [
+            "Le responsable et le suppléant sont identifiés.",
+            "La prochaine revue est datée et les actions en retard ont un propriétaire.",
+            "La preuve est consultable sans contenir de secret, de mot de passe ou de clé privée."
+          ],
+          "sheet": "03_Risques",
+          "chapter": "Chapitres 8 et 15",
+          "template": [
+            [
+              "Écart",
+              "Règle interne, périmètre, motif et durée"
+            ],
+            [
+              "Risque",
+              "Scénario, impact et risque résiduel"
+            ],
+            [
+              "Compensation",
+              "Mesure, responsable et preuve de fonctionnement"
+            ],
+            [
+              "Autorité",
+              "Validateur, date et conditions"
+            ],
+            [
+              "Sortie",
+              "Action de traitement et date limite"
+            ]
+          ],
+          "example": "Exemple fictif : un ancien serveur reste isolé pendant sa migration ; l’exception identifie le service, les contrôles renforcés et une date d’arrêt.",
+          "level": "Intermédiaire",
+          "duration": "45 à 60 min",
+          "participants": "Sponsor, propriétaires métier et responsable SI ; fonctions finance ou juridique selon le sujet.",
+          "related": [
+            "D03",
+            "D08",
+            "M05"
+          ],
+          "mistakes": [
+            "Démarrer sans réunir ni vérifier : Politique interne applicable ; Analyse du scénario et des impacts.",
+            "Multiplier les statuts ou les commentaires sans actualiser le responsable, la prochaine étape et l’échéance.",
+            "Clôturer sans rendre consultable cette preuve : Motif et périmètre."
+          ]
+        },
+        {
+          "id": "D08",
+          "title": "Préparer la décision de crise et la continuité",
+          "purpose": "Donner à la direction une trame courte pour activer la crise, prioriser et autoriser la reprise.",
+          "trigger": "Avant un exercice, pendant une crise ou après un retour d’expérience.",
+          "owner": "Dirigeant de crise ou son suppléant désigné",
+          "frequency": "Exercice semestriel puis revue après incident",
+          "inputs": [
+            "Cartographie des services",
+            "Contacts et délégations",
+            "Scénarios, objectifs de reprise et contraintes de communication"
+          ],
+          "steps": [
+            "Vérifier qui active la crise et qui tranche en son absence.",
+            "Classer les services à rétablir selon les impacts métier.",
+            "Séparer décisions techniques, réglementaires, financières et de communication.",
+            "Exiger une validation métier avant réouverture.",
+            "Clôturer par des actions et des responsables, pas seulement par un compte rendu."
+          ],
+          "outputs": [
+            "Fiche de crise direction",
+            "Journal des décisions",
+            "Autorisation de reprise et retour d’expérience"
+          ],
+          "evidence": [
+            "Chronologie",
+            "Décisions horodatées",
+            "Validation métier et preuves de réconciliation"
+          ],
+          "kpis": [
+            "Exercice : scénarios testés avec décision de reprise / exercices réalisés.",
+            "Délai de décision : temps entre demande et décision, analysé par type.",
+            "Apprentissage : actions de retour d’expérience clôturées avec preuve / actions prévues."
+          ],
+          "checks": [
+            "Le responsable et le suppléant sont identifiés.",
+            "La prochaine revue est datée et les actions en retard ont un propriétaire.",
+            "La preuve est consultable sans contenir de secret, de mot de passe ou de clé privée."
+          ],
+          "sheet": "07_Crises",
+          "chapter": "Chapitres 7 et 9",
+          "template": [
+            [
+              "Activation",
+              "Seuil interne, autorité, suppléant et moyen de contact"
+            ],
+            [
+              "Priorités",
+              "Services, objectifs, arbitrages et renoncements"
+            ],
+            [
+              "Journal",
+              "Faits, décisions, responsable et horodatage"
+            ],
+            [
+              "Communication",
+              "Publics, porte-parole, validation et fréquence"
+            ],
+            [
+              "Reprise",
+              "Conditions, validation métier, surveillance et retour d’expérience"
+            ]
+          ],
+          "example": "Exemple fictif : lors d’un exercice, la direction choisit de rétablir la facturation avant un service interne et consigne les critères de réouverture validés par le métier.",
+          "level": "Avancé",
+          "duration": "60 à 90 min",
+          "participants": "Sponsor, propriétaires métier et responsable SI ; fonctions finance ou juridique selon le sujet.",
+          "related": [
+            "D01",
+            "D02",
+            "M03"
+          ],
+          "mistakes": [
+            "Démarrer sans réunir ni vérifier : Cartographie des services ; Contacts et délégations.",
+            "Multiplier les statuts ou les commentaires sans actualiser le responsable, la prochaine étape et l’échéance.",
+            "Clôturer sans rendre consultable cette preuve : Chronologie."
+          ]
+        },
+        {
+          "id": "D09",
+          "title": "Arbitrer les prestataires stratégiques et la réversibilité",
+          "purpose": "Conserver la maîtrise des engagements, des accès, des coûts de sortie et des dépendances critiques.",
+          "trigger": "Renouvellement, appel d’offres, incident récurrent ou revue annuelle.",
+          "owner": "Dirigeant sponsor avec achats, juridique et SI",
+          "frequency": "Trimestrielle pour les prestataires critiques",
+          "inputs": [
+            "Contrat et matrice de responsabilités",
+            "Rapports de service et incidents",
+            "Dossier de réversibilité et coûts"
+          ],
+          "steps": [
+            "Comparer le service rendu aux besoins métier.",
+            "Examiner incidents, accès, sous-traitance, reprise et cycle de vie.",
+            "Vérifier que les exports et la restitution sont réellement testés.",
+            "Chiffrer les options de maintien, renégociation ou sortie.",
+            "Tracer les engagements et les escalades."
+          ],
+          "outputs": [
+            "Décision fournisseur",
+            "Plan d’actions contractuel et technique",
+            "Dossier de sortie maintenu"
+          ],
+          "evidence": [
+            "Rapport de revue",
+            "Preuve d’export ou de restitution",
+            "Matrice de responsabilités à jour"
+          ],
+          "kpis": [
+            "Engagements : actions fournisseur closes dans le délai / engagements échus.",
+            "Réversibilité : prestataires critiques avec test de sortie / prestataires critiques.",
+            "Accès : comptes prestataires revus / comptes prestataires recensés."
+          ],
+          "checks": [
+            "Le responsable et le suppléant sont identifiés.",
+            "La prochaine revue est datée et les actions en retard ont un propriétaire.",
+            "La preuve est consultable sans contenir de secret, de mot de passe ou de clé privée."
+          ],
+          "sheet": "08_Revue_Direction",
+          "chapter": "Chapitre 11",
+          "template": [
+            [
+              "Service",
+              "Périmètre, criticité, responsabilités et niveau attendu"
+            ],
+            [
+              "Performance",
+              "Incidents, délais, qualité et causes"
+            ],
+            [
+              "Risques",
+              "Accès, sous-traitance, dépendances et reprise"
+            ],
+            [
+              "Sortie",
+              "Exports, formats, assistance, coûts et dernier test"
+            ],
+            [
+              "Décision",
+              "Maintien, renégociation, sanction ou sortie"
+            ]
+          ],
+          "example": "Exemple fictif : la direction conditionne un renouvellement à la démonstration d’un export réimportable et à la suppression des accès devenus inutiles.",
+          "level": "Intermédiaire",
+          "duration": "45 à 60 min",
+          "participants": "Sponsor, propriétaires métier et responsable SI ; fonctions finance ou juridique selon le sujet.",
+          "related": [
+            "D10",
+            "D11",
+            "M02"
+          ],
+          "mistakes": [
+            "Démarrer sans réunir ni vérifier : Contrat et matrice de responsabilités ; Rapports de service et incidents.",
+            "Multiplier les statuts ou les commentaires sans actualiser le responsable, la prochaine étape et l’échéance.",
+            "Clôturer sans rendre consultable cette preuve : Rapport de revue."
+          ]
+        },
+        {
+          "id": "D10",
+          "title": "Lire le tableau de bord de direction",
+          "purpose": "Présenter peu d’indicateurs, mais avec leur définition, leur source, leur tendance et la décision attendue.",
+          "trigger": "Préparation du comité ou suivi mensuel des risques majeurs.",
+          "owner": "Responsable SI ; validation par le sponsor",
+          "frequency": "Mensuelle puis trimestrielle selon la stabilité",
+          "inputs": [
+            "Données issues des registres",
+            "Définitions et règles de calcul",
+            "Seuils internes approuvés"
+          ],
+          "steps": [
+            "Choisir des indicateurs liés aux services et aux décisions.",
+            "Documenter le numérateur, le dénominateur et les exclusions.",
+            "Contrôler la date et la source des données.",
+            "Commenter la tendance et les événements expliquant l’écart.",
+            "Associer chaque alerte à une action ou à une acceptation explicite."
+          ],
+          "outputs": [
+            "Tableau de bord commenté",
+            "Liste des décisions",
+            "Piste d’audit des données"
+          ],
+          "evidence": [
+            "Extraction ou registre source",
+            "Définition de l’indicateur",
+            "Validation du commentaire"
+          ],
+          "kpis": [
+            "Fraîcheur : indicateurs actualisés à la date de revue / indicateurs présentés.",
+            "Qualité : indicateurs avec source et définition / indicateurs présentés.",
+            "Action : alertes avec décision tracée / alertes affichées."
+          ],
+          "checks": [
+            "Le responsable et le suppléant sont identifiés.",
+            "La prochaine revue est datée et les actions en retard ont un propriétaire.",
+            "La preuve est consultable sans contenir de secret, de mot de passe ou de clé privée."
+          ],
+          "sheet": "09_Tableau_de_bord",
+          "chapter": "Synthèse dirigeants et chapitres 13 et 15",
+          "template": [
+            [
+              "Indicateur",
+              "Nom, finalité et décision associée"
+            ],
+            [
+              "Calcul",
+              "Numérateur, dénominateur, unité et exclusions"
+            ],
+            [
+              "Source",
+              "Onglet, extraction, propriétaire et date"
+            ],
+            [
+              "Lecture",
+              "Valeur, tendance, seuil interne et commentaire"
+            ],
+            [
+              "Suite",
+              "Action, décision, responsable et échéance"
+            ]
+          ],
+          "example": "Exemple fictif : un taux de tests de restauration n’est présenté qu’avec le nombre de services concernés, les exclusions et la date des tests.",
+          "level": "Intermédiaire",
+          "duration": "30 à 45 min",
+          "participants": "Sponsor, propriétaires métier et responsable SI ; fonctions finance ou juridique selon le sujet.",
+          "related": [
+            "D09",
+            "D11",
+            "M10"
+          ],
+          "mistakes": [
+            "Démarrer sans réunir ni vérifier : Données issues des registres ; Définitions et règles de calcul.",
+            "Multiplier les statuts ou les commentaires sans actualiser le responsable, la prochaine étape et l’échéance.",
+            "Clôturer sans rendre consultable cette preuve : Extraction ou registre source."
+          ]
+        },
+        {
+          "id": "D11",
+          "title": "Piloter la feuille de route 30 / 60 / 90 jours",
+          "purpose": "Séquencer la réduction des risques immédiats, la construction du socle et les transformations durables.",
+          "trigger": "Lancement du programme ou réorientation après audit.",
+          "owner": "Sponsor de direction et responsable du programme",
+          "frequency": "Hebdomadaire au lancement, mensuelle ensuite",
+          "inputs": [
+            "Risques et quick wins",
+            "Ressources et dépendances",
+            "Décisions et budget disponibles"
+          ],
+          "steps": [
+            "Limiter chaque période à des résultats vérifiables.",
+            "Affecter un responsable et une charge réaliste.",
+            "Séparer actions de sécurisation, socle de gestion et transformation.",
+            "Lever les blocages par une décision explicite.",
+            "Réviser le plan à partir des preuves et non de la seule avancée déclarée."
+          ],
+          "outputs": [
+            "Feuille de route datée",
+            "Jalons et dépendances",
+            "Bilan de capacité et arbitrages"
+          ],
+          "evidence": [
+            "Plan approuvé",
+            "Preuves de jalon",
+            "Compte rendu des arbitrages"
+          ],
+          "kpis": [
+            "Avancement : jalons acceptés avec preuve / jalons échus.",
+            "Charge : actions sans responsable ou sans capacité affectée.",
+            "Valeur : actions terminées ayant produit le résultat attendu / actions revues."
+          ],
+          "checks": [
+            "Le responsable et le suppléant sont identifiés.",
+            "La prochaine revue est datée et les actions en retard ont un propriétaire.",
+            "La preuve est consultable sans contenir de secret, de mot de passe ou de clé privée."
+          ],
+          "sheet": "08_Revue_Direction",
+          "chapter": "Conclusion et chapitre 15",
+          "template": [
+            [
+              "Jalon",
+              "Résultat attendu et période 30, 60 ou 90 jours"
+            ],
+            [
+              "Responsabilité",
+              "Propriétaire, contributeurs et charge"
+            ],
+            [
+              "Dépendances",
+              "Décisions, budget, prestataire et prérequis"
+            ],
+            [
+              "Preuve",
+              "Livrable, test ou validation attendue"
+            ],
+            [
+              "Revue",
+              "Statut, blocage, arbitrage et nouvelle date"
+            ]
+          ],
+          "example": "Exemple fictif : « tester la restauration du service facturation » remplace « améliorer la sauvegarde » comme jalon, avec un responsable et un rapport attendu.",
+          "level": "Essentiel",
+          "duration": "30 à 45 min",
+          "participants": "Sponsor, propriétaires métier et responsable SI ; fonctions finance ou juridique selon le sujet.",
+          "related": [
+            "D05",
+            "D12",
+            "M10"
+          ],
+          "mistakes": [
+            "Démarrer sans réunir ni vérifier : Risques et quick wins ; Ressources et dépendances.",
+            "Multiplier les statuts ou les commentaires sans actualiser le responsable, la prochaine étape et l’échéance.",
+            "Clôturer sans rendre consultable cette preuve : Plan approuvé."
+          ]
+        },
+        {
+          "id": "D12",
+          "title": "Réaliser la revue de valeur et de sortie",
+          "purpose": "Vérifier après la décision que le service, les coûts, les risques et la réversibilité restent conformes aux hypothèses.",
+          "trigger": "Après un projet, avant un renouvellement ou lors d’un changement de contexte.",
+          "owner": "Sponsor initial ou propriétaire du service",
+          "frequency": "Semestrielle ou annuelle selon la criticité",
+          "inputs": [
+            "Décision initiale et business case",
+            "Coûts et indicateurs réels",
+            "Tests de sortie et retours utilisateurs"
+          ],
+          "steps": [
+            "Relire les hypothèses et critères initiaux.",
+            "Comparer les résultats observés aux résultats attendus.",
+            "Expliquer les écarts sans réécrire rétroactivement le dossier.",
+            "Tester ou faire tester les conditions de sortie.",
+            "Décider de poursuivre, corriger, renégocier ou réexaminer l’architecture."
+          ],
+          "outputs": [
+            "Revue de valeur",
+            "Décision de poursuite ou de réorientation",
+            "Plan de sortie révisé"
+          ],
+          "evidence": [
+            "Comparaison prévu/réel",
+            "Preuves de service et de coût",
+            "Test de réversibilité"
+          ],
+          "kpis": [
+            "Revue : décisions importantes revues à temps / décisions arrivées à échéance.",
+            "Écart : coûts et bénéfices avec explication documentée / écarts constatés.",
+            "Sortie : options avec chemin de sortie testé / options stratégiques."
+          ],
+          "checks": [
+            "Le responsable et le suppléant sont identifiés.",
+            "La prochaine revue est datée et les actions en retard ont un propriétaire.",
+            "La preuve est consultable sans contenir de secret, de mot de passe ou de clé privée."
+          ],
+          "sheet": "05_Investissements",
+          "chapter": "Chapitres 5, 11 et 12",
+          "template": [
+            [
+              "Référence",
+              "Décision, hypothèses et critères initiaux"
+            ],
+            [
+              "Résultats",
+              "Coûts, service, usage, risques et bénéfices observés"
+            ],
+            [
+              "Écarts",
+              "Causes, impacts et actions correctives"
+            ],
+            [
+              "Sortie",
+              "Faisabilité, dernier test, coûts et dépendances"
+            ],
+            [
+              "Conclusion",
+              "Poursuivre, corriger, renégocier ou sortir"
+            ]
+          ],
+          "example": "Exemple fictif : un gain de capacité est présenté comme tel, sans le convertir en économie si aucune dépense ni aucun recrutement n’a été évité.",
+          "level": "Avancé",
+          "duration": "45 à 60 min",
+          "participants": "Sponsor, propriétaires métier et responsable SI ; fonctions finance ou juridique selon le sujet.",
+          "related": [
+            "D05",
+            "D11",
+            "M01"
+          ],
+          "mistakes": [
+            "Démarrer sans réunir ni vérifier : Décision initiale et business case ; Coûts et indicateurs réels.",
+            "Multiplier les statuts ou les commentaires sans actualiser le responsable, la prochaine étape et l’échéance.",
+            "Clôturer sans rendre consultable cette preuve : Comparaison prévu/réel."
+          ]
+        }
+      ],
+      "paths": [
+        {
+          "situation": "Un service critique devient indisponible",
+          "sequence": "D01 → D08 → D02",
+          "outcome": "Décision de crise, impacts validés et risque résiduel réexaminé."
+        },
+        {
+          "situation": "Un investissement SI doit être arbitré",
+          "sequence": "D04 → D05 → D06 → D12",
+          "outcome": "Décision chiffrée, hypothèses publiées et revue de valeur datée."
+        },
+        {
+          "situation": "Un prestataire ou une solution doit changer",
+          "sequence": "D03 → D05 → D07",
+          "outcome": "Responsabilités, coûts de sortie et conditions de réversibilité documentés."
+        },
+        {
+          "situation": "La direction veut un pilotage plus lisible",
+          "sequence": "D09 → D10 → D11",
+          "outcome": "Comité centré sur les arbitrages, indicateurs définis et valeur revue."
+        }
+      ],
+      "methods": [
+        {
+          "name": "Effort / impact",
+          "description": "Comparer les options sur deux axes explicites. Documenter les hypothèses et ne pas transformer la matrice en note automatique.",
+          "tools": "D04, D05, D06"
+        },
+        {
+          "name": "OKR et SMART",
+          "description": "Formuler un objectif, ses résultats mesurables et une échéance. Utiliser SMART pour rendre chaque résultat observable.",
+          "tools": "D05, D11"
+        },
+        {
+          "name": "RACI allégé",
+          "description": "Nommer un redevable unique, les contributeurs et les personnes consultées ou informées pour les décisions transverses.",
+          "tools": "D03, D09"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "Preuve",
+          "definition": "Élément daté et consultable permettant à un tiers de vérifier le résultat, sans contenir de secret."
+        },
+        {
+          "term": "RTO",
+          "definition": "Durée cible de rétablissement d’un service après une interruption, validée avec le métier."
+        },
+        {
+          "term": "RPO",
+          "definition": "Perte de données maximale admissible exprimée dans le temps, validée avec le métier."
+        },
+        {
+          "term": "Mode dégradé",
+          "definition": "Organisation temporaire permettant de maintenir tout ou partie du service lorsque le fonctionnement normal est indisponible."
+        },
+        {
+          "term": "Responsable",
+          "definition": "Personne qui pilote le résultat et actualise le suivi ; elle peut déléguer l’exécution, pas la redevabilité."
+        },
+        {
+          "term": "Validateur",
+          "definition": "Personne habilitée à vérifier le résultat et la preuve avant clôture."
+        },
+        {
+          "term": "Risque résiduel",
+          "definition": "Niveau de risque restant après traitement, soumis à acceptation ou à une nouvelle action."
+        },
+        {
+          "term": "Réversibilité",
+          "definition": "Capacité à changer de solution ou de prestataire et à récupérer données, configurations et savoir-faire."
+        },
+        {
+          "term": "Hypercare",
+          "definition": "Période de surveillance renforcée après une bascule, avec critères de sortie explicites."
+        },
+        {
+          "term": "Runbook",
+          "definition": "Procédure opérationnelle testée décrivant déclenchement, étapes, contrôles, escalade et retour arrière."
+        }
+      ]
+    },
+    {
+      "key": "managers",
+      "title": "Boîte d’outils des managers",
+      "subtitle": "Organiser le service, les équipes, les prestataires et les changements",
+      "audience": "Responsables SI, managers de service, chefs de projet et pilotes de prestataires",
+      "color": "40527B",
+      "intro": "Ce volet transforme les priorités en routines de management. Les registres sont la source de vérité : la réunion sert à traiter les écarts et les décisions, non à recopier des informations déjà disponibles.",
+      "deployment": [
+        [
+          "Jours 1 à 30",
+          "Installer le plan d’actions, les rituels, la qualification des incidents et le suivi des mouvements de collaborateurs."
+        ],
+        [
+          "Jours 31 à 60",
+          "Fiabiliser les revues fournisseurs, les SLA, les indicateurs et la communication de crise."
+        ],
+        [
+          "Jours 61 à 90",
+          "Exécuter une migration contrôlée, clôturer l’hypercare et produire une revue de direction fondée sur les preuves."
+        ]
+      ],
+      "tools": [
+        {
+          "id": "M01",
+          "title": "Décomposer et suivre le plan d’actions à 90 jours",
+          "purpose": "Transformer les priorités de direction en actions courtes, dotées d’un responsable, d’une preuve et d’une échéance.",
+          "trigger": "Après un comité, un audit ou le lancement d’un programme SI.",
+          "owner": "Responsable SI ou chef de programme",
+          "frequency": "Revue hebdomadaire",
+          "inputs": [
+            "Feuille de route approuvée",
+            "Ressources disponibles",
+            "Risques, incidents et dépendances"
+          ],
+          "steps": [
+            "Découper chaque résultat en actions réalisables et testables.",
+            "Nommer un seul responsable par action et identifier les contributeurs.",
+            "Vérifier la charge, les dépendances et la décision attendue.",
+            "Actualiser statut, prochaine étape, échéance et preuve.",
+            "Escalader les blocages au lieu de déplacer silencieusement les dates."
+          ],
+          "outputs": [
+            "Plan d’actions réaliste",
+            "Blocages visibles",
+            "Preuves de clôture"
+          ],
+          "evidence": [
+            "Plan daté",
+            "Preuve associée à chaque action close",
+            "Historique des arbitrages"
+          ],
+          "kpis": [
+            "Tenue des délais : actions closes à temps / actions closes.",
+            "Qualité de clôture : actions closes avec preuve / actions closes.",
+            "Blocage : actions bloquées depuis plus de sept jours, à commenter individuellement."
+          ],
+          "checks": [
+            "Le responsable et le suppléant sont identifiés.",
+            "La prochaine revue est datée et les actions en retard ont un propriétaire.",
+            "La preuve est consultable sans contenir de secret, de mot de passe ou de clé privée."
+          ],
+          "sheet": "02_Actions_90j",
+          "chapter": "Chapitres 2 et 15",
+          "template": [
+            [
+              "Action",
+              "Résultat observable et périmètre"
+            ],
+            [
+              "Pilotage",
+              "Responsable, contributeurs, priorité et charge"
+            ],
+            [
+              "Échéance",
+              "Date cible, jalon et dépendances"
+            ],
+            [
+              "Avancement",
+              "Statut, prochaine étape et blocage"
+            ],
+            [
+              "Clôture",
+              "Preuve, validateur et date"
+            ]
+          ],
+          "example": "Exemple fictif : l’action « sécuriser les accès » est remplacée par trois actions mesurables : revue des comptes privilégiés, activation du MFA selon la politique et test d’un compte d’urgence.",
+          "level": "Essentiel",
+          "duration": "45 à 60 min",
+          "participants": "Responsable SI, propriétaires des actions et représentants métier ou prestataires concernés.",
+          "related": [
+            "M02",
+            "M11",
+            "D04"
+          ],
+          "mistakes": [
+            "Démarrer sans réunir ni vérifier : Feuille de route approuvée ; Ressources disponibles.",
+            "Multiplier les statuts ou les commentaires sans actualiser le responsable, la prochaine étape et l’échéance.",
+            "Clôturer sans rendre consultable cette preuve : Plan daté."
+          ]
+        },
+        {
+          "id": "M02",
+          "title": "Animer les rituels de pilotage",
+          "purpose": "Synchroniser l’équipe avec des réunions courtes, préparées et reliées aux registres.",
+          "trigger": "Suivi quotidien des opérations, hebdomadaire des actions et mensuel du service.",
+          "owner": "Manager SI",
+          "frequency": "Quotidienne, hebdomadaire et mensuelle selon le rituel",
+          "inputs": [
+            "Alertes et incidents",
+            "Actions et changements",
+            "Indicateurs et demandes métier"
+          ],
+          "steps": [
+            "Définir pour chaque rituel son objectif, sa durée interne et ses participants.",
+            "Préparer les exceptions et décisions plutôt que lire tous les tickets.",
+            "Commencer par les engagements précédents.",
+            "Tracer uniquement les décisions et actions nouvelles.",
+            "Fermer le rituel avec responsables et échéances."
+          ],
+          "outputs": [
+            "Comptes rendus concis",
+            "Registres à jour",
+            "Escalades préparées"
+          ],
+          "evidence": [
+            "Ordre du jour",
+            "Notes de décision",
+            "Lien vers les registres utilisés"
+          ],
+          "kpis": [
+            "Efficacité : réunions avec décision ou actions tracées / réunions tenues.",
+            "Préparation : points accompagnés de données à jour / points prévus.",
+            "Suivi : engagements revus à la séance suivante / engagements échus."
+          ],
+          "checks": [
+            "Le responsable et le suppléant sont identifiés.",
+            "La prochaine revue est datée et les actions en retard ont un propriétaire.",
+            "La preuve est consultable sans contenir de secret, de mot de passe ou de clé privée."
+          ],
+          "sheet": "08_Reunions",
+          "chapter": "Chapitres 13 et 15",
+          "template": [
+            [
+              "Rituel",
+              "Objectif, fréquence, animateur et participants"
+            ],
+            [
+              "Entrées",
+              "Registres, seuils internes et points à préparer"
+            ],
+            [
+              "Déroulé",
+              "Revue des engagements, exceptions et décisions"
+            ],
+            [
+              "Sorties",
+              "Actions, propriétaire, échéance et escalade"
+            ],
+            [
+              "Amélioration",
+              "Points supprimés, fusionnés ou renforcés"
+            ]
+          ],
+          "example": "Exemple fictif : le point hebdomadaire ne parcourt pas tout l’inventaire ; il traite les restaurations échouées, les changements à risque et les actions en retard.",
+          "level": "Essentiel",
+          "duration": "30 à 45 min",
+          "participants": "Responsable SI, propriétaires des actions et représentants métier ou prestataires concernés.",
+          "related": [
+            "M01",
+            "M10",
+            "D09"
+          ],
+          "mistakes": [
+            "Démarrer sans réunir ni vérifier : Alertes et incidents ; Actions et changements.",
+            "Multiplier les statuts ou les commentaires sans actualiser le responsable, la prochaine étape et l’échéance.",
+            "Clôturer sans rendre consultable cette preuve : Ordre du jour."
+          ]
+        },
+        {
+          "id": "M03",
+          "title": "Piloter incidents, problèmes et communications",
+          "purpose": "Rétablir le service, tenir les parties prenantes informées et traiter les causes sans confondre les deux objectifs.",
+          "trigger": "Détection d’un incident ou ouverture d’un problème récurrent.",
+          "owner": "Manager de service ou responsable d’incident",
+          "frequency": "À chaque incident ; revue hebdomadaire des problèmes",
+          "inputs": [
+            "Alertes, tickets et retours utilisateurs",
+            "Services critiques et contacts",
+            "Runbooks et historique des changements"
+          ],
+          "steps": [
+            "Qualifier le service touché, l’impact et la gravité interne.",
+            "Nommer le responsable d’incident et le responsable de communication.",
+            "Coordonner le rétablissement et consigner les faits.",
+            "Valider la reprise avec le métier puis surveiller.",
+            "Ouvrir un problème si la cause ou la récurrence le justifie et suivre les actions."
+          ],
+          "outputs": [
+            "Incident clôturé avec chronologie",
+            "Communications cohérentes",
+            "Problème et actions de prévention"
+          ],
+          "evidence": [
+            "Tickets et journaux",
+            "Messages envoyés",
+            "Validation métier et analyse de cause"
+          ],
+          "kpis": [
+            "Communication : incidents majeurs avec point de situation dans le délai interne / incidents majeurs.",
+            "Clôture : incidents avec validation métier / incidents rétablis.",
+            "Prévention : problèmes avec action de fond active / problèmes ouverts."
+          ],
+          "checks": [
+            "Le responsable et le suppléant sont identifiés.",
+            "La prochaine revue est datée et les actions en retard ont un propriétaire.",
+            "La preuve est consultable sans contenir de secret, de mot de passe ou de clé privée."
+          ],
+          "sheet": "03_Incidents",
+          "chapter": "Chapitres 9 et 13",
+          "template": [
+            [
+              "Qualification",
+              "Service, impact, gravité interne et date de début"
+            ],
+            [
+              "Organisation",
+              "Responsable, contributeurs et communication"
+            ],
+            [
+              "Rétablissement",
+              "Actions, décisions, contournement et validation"
+            ],
+            [
+              "Problème",
+              "Cause, récurrence, action de fond et responsable"
+            ],
+            [
+              "Clôture",
+              "Preuves, retour d’expérience et documentation"
+            ]
+          ],
+          "example": "Exemple fictif : un contournement rétablit le portail clients ; l’incident est clôturé après validation métier, tandis que le problème conserve l’analyse de la cause racine.",
+          "level": "Intermédiaire",
+          "duration": "45 à 60 min",
+          "participants": "Responsable SI, propriétaires des actions et représentants métier ou prestataires concernés.",
+          "related": [
+            "M09",
+            "M12",
+            "T09"
+          ],
+          "mistakes": [
+            "Démarrer sans réunir ni vérifier : Alertes, tickets et retours utilisateurs ; Services critiques et contacts.",
+            "Multiplier les statuts ou les commentaires sans actualiser le responsable, la prochaine étape et l’échéance.",
+            "Clôturer sans rendre consultable cette preuve : Tickets et journaux."
+          ]
+        },
+        {
+          "id": "M04",
+          "title": "Coordonner arrivées, mobilités et départs",
+          "purpose": "Aligner les décisions RH, les habilitations métier et les actions techniques de bout en bout.",
+          "trigger": "Arrivée, changement de fonction, mission temporaire, départ ou fin de contrat prestataire.",
+          "owner": "Manager avec RH, manager du collaborateur et IT",
+          "frequency": "À chaque mouvement ; revue mensuelle des écarts",
+          "inputs": [
+            "Demande RH ou du manager",
+            "Référentiel de rôles",
+            "Matériel, applications, groupes et accès externes"
+          ],
+          "steps": [
+            "Obtenir une demande datée avec dates d’effet et approbateur.",
+            "Définir les droits par rôle et les exceptions nécessaires.",
+            "Faire exécuter et contrôler les accès, le matériel et les outils.",
+            "Pour un départ, couvrir sessions, appareils, transferts, partages et comptes externes.",
+            "Faire valider la clôture et traiter les écarts résiduels."
+          ],
+          "outputs": [
+            "Dossier de mouvement complet",
+            "Accès conformes à la fonction",
+            "Révocation et restitution prouvées"
+          ],
+          "evidence": [
+            "Demande approuvée",
+            "Checklist technique",
+            "Preuve de révocation et de restitution sans secret"
+          ],
+          "kpis": [
+            "Ponctualité : départs traités à la date d’effet / départs enregistrés.",
+            "Complétude : mouvements avec validation RH, métier et IT / mouvements clos.",
+            "Écarts : mouvements avec accès résiduel détecté après clôture."
+          ],
+          "checks": [
+            "Le responsable et le suppléant sont identifiés.",
+            "La prochaine revue est datée et les actions en retard ont un propriétaire.",
+            "La preuve est consultable sans contenir de secret, de mot de passe ou de clé privée."
+          ],
+          "sheet": "04_JML",
+          "chapter": "Chapitre 6",
+          "template": [
+            [
+              "Mouvement",
+              "Personne ou identifiant interne, type, date d’effet et manager"
+            ],
+            [
+              "Droits",
+              "Rôle, applications, exceptions et approbateur"
+            ],
+            [
+              "Exécution",
+              "Matériel, groupes, sessions, partages et services externes"
+            ],
+            [
+              "Contrôle",
+              "Vérification croisée et écarts"
+            ],
+            [
+              "Clôture",
+              "Date, validateur, preuve et action résiduelle"
+            ]
+          ],
+          "example": "Exemple fictif : une mobilité conserve les droits nécessaires à la nouvelle fonction et supprime ceux de l’ancienne, après validation du manager et contrôle des groupes effectifs.",
+          "level": "Intermédiaire",
+          "duration": "60 à 90 min",
+          "participants": "Responsable SI, propriétaires des actions et représentants métier ou prestataires concernés.",
+          "related": [
+            "M05",
+            "M03",
+            "T03"
+          ],
+          "mistakes": [
+            "Démarrer sans réunir ni vérifier : Demande RH ou du manager ; Référentiel de rôles.",
+            "Multiplier les statuts ou les commentaires sans actualiser le responsable, la prochaine étape et l’échéance.",
+            "Clôturer sans rendre consultable cette preuve : Demande approuvée."
+          ]
+        },
+        {
+          "id": "M05",
+          "title": "Piloter les prestataires au quotidien",
+          "purpose": "Suivre les engagements, les accès, les dépendances et les preuves sans se limiter au respect affiché du SLA.",
+          "trigger": "Prestation récurrente, incident, changement ou préparation de comité fournisseur.",
+          "owner": "Responsable de contrat ou manager SI",
+          "frequency": "Mensuelle ; trimestrielle pour la revue approfondie",
+          "inputs": [
+            "Contrat et matrice RACI",
+            "Tickets, rapports et factures",
+            "Registre des accès et plan de réversibilité"
+          ],
+          "steps": [
+            "Rappeler le service attendu et les responsabilités de chaque partie.",
+            "Comparer tickets, chronologies et rapport fournisseur.",
+            "Examiner les accès actifs et les changements de sous-traitance.",
+            "Vérifier les actions précédentes, les preuves et les délais.",
+            "Escalader les écarts et mettre à jour le dossier de sortie."
+          ],
+          "outputs": [
+            "Revue fournisseur",
+            "Engagements datés",
+            "Demandes de correction ou d’escalade"
+          ],
+          "evidence": [
+            "Rapport de service",
+            "Matrice de responsabilités",
+            "Preuves de test, d’accès et d’actions"
+          ],
+          "kpis": [
+            "Engagements : actions fournisseur dans le délai / engagements échus.",
+            "Transparence : incidents réconciliés entre les deux registres / incidents déclarés.",
+            "Maîtrise : accès prestataire revus / accès recensés."
+          ],
+          "checks": [
+            "Le responsable et le suppléant sont identifiés.",
+            "La prochaine revue est datée et les actions en retard ont un propriétaire.",
+            "La preuve est consultable sans contenir de secret, de mot de passe ou de clé privée."
+          ],
+          "sheet": "05_Prestataires",
+          "chapter": "Chapitre 11",
+          "template": [
+            [
+              "Contrat",
+              "Service, responsabilités, contacts et échéances"
+            ],
+            [
+              "Exploitation",
+              "Incidents, demandes, changements et niveau de service"
+            ],
+            [
+              "Sécurité",
+              "Accès, habilitations, sous-traitance et preuves"
+            ],
+            [
+              "Réversibilité",
+              "Exports, restitution, documentation et test"
+            ],
+            [
+              "Actions",
+              "Engagement, responsable, échéance et escalade"
+            ]
+          ],
+          "example": "Exemple fictif : le rapport fournisseur annonce une restauration réussie ; le manager demande le scénario, le périmètre et la validation fonctionnelle avant de clôturer l’action.",
+          "level": "Intermédiaire",
+          "duration": "45 à 60 min",
+          "participants": "Responsable SI, propriétaires des actions et représentants métier ou prestataires concernés.",
+          "related": [
+            "M06",
+            "M07",
+            "D07"
+          ],
+          "mistakes": [
+            "Démarrer sans réunir ni vérifier : Contrat et matrice RACI ; Tickets, rapports et factures.",
+            "Multiplier les statuts ou les commentaires sans actualiser le responsable, la prochaine étape et l’échéance.",
+            "Clôturer sans rendre consultable cette preuve : Rapport de service."
+          ]
+        },
+        {
+          "id": "M06",
+          "title": "Mesurer le service et exploiter les SLA",
+          "purpose": "Relier les mesures techniques à l’expérience du service et déclencher des actions en cas d’écart.",
+          "trigger": "Revue mensuelle de service ou analyse d’un incident répété.",
+          "owner": "Manager de service",
+          "frequency": "Mensuelle",
+          "inputs": [
+            "Définition contractuelle ou interne du SLA",
+            "Calendrier d’ouverture et exclusions",
+            "Tickets, supervision et mesures utilisateurs"
+          ],
+          "steps": [
+            "Documenter la mesure, la fenêtre, les exclusions et la source.",
+            "Réconcilier les données du prestataire et celles de l’entreprise.",
+            "Analyser les écarts par service, cause et plage horaire.",
+            "Vérifier que la pénalité ou le rapport ne remplace pas la correction.",
+            "Formaliser un plan d’amélioration et son indicateur de résultat."
+          ],
+          "outputs": [
+            "Revue SLA commentée",
+            "Écarts réconciliés",
+            "Plan d’amélioration"
+          ],
+          "evidence": [
+            "Rapport de calcul",
+            "Tickets et mesures sources",
+            "Plan approuvé"
+          ],
+          "kpis": [
+            "Qualité : indicateurs de service avec source et définition / indicateurs suivis.",
+            "Réconciliation : écarts de mesure résolus / écarts identifiés.",
+            "Amélioration : plans avec résultat mesuré / plans arrivés à échéance."
+          ],
+          "checks": [
+            "Le responsable et le suppléant sont identifiés.",
+            "La prochaine revue est datée et les actions en retard ont un propriétaire.",
+            "La preuve est consultable sans contenir de secret, de mot de passe ou de clé privée."
+          ],
+          "sheet": "06_SLA_Revue",
+          "chapter": "Chapitre 11",
+          "template": [
+            [
+              "Indicateur",
+              "Définition, service, fenêtre et exclusions"
+            ],
+            [
+              "Source",
+              "Outil, extraction, propriétaire et réconciliation"
+            ],
+            [
+              "Résultat",
+              "Cible interne ou contractuelle, réel et tendance"
+            ],
+            [
+              "Écart",
+              "Cause, impact et explication"
+            ],
+            [
+              "Action",
+              "Correction, responsable, date et résultat attendu"
+            ]
+          ],
+          "example": "Exemple fictif : la disponibilité mensuelle est complétée par le nombre d’interruptions et leur effet sur les utilisateurs, pour éviter de masquer plusieurs courtes coupures.",
+          "level": "Avancé",
+          "duration": "30 à 45 min",
+          "participants": "Responsable SI, propriétaires des actions et représentants métier ou prestataires concernés.",
+          "related": [
+            "M05",
+            "M10",
+            "D10"
+          ],
+          "mistakes": [
+            "Démarrer sans réunir ni vérifier : Définition contractuelle ou interne du SLA ; Calendrier d’ouverture et exclusions.",
+            "Multiplier les statuts ou les commentaires sans actualiser le responsable, la prochaine étape et l’échéance.",
+            "Clôturer sans rendre consultable cette preuve : Rapport de calcul."
+          ]
+        },
+        {
+          "id": "M07",
+          "title": "Préparer une vague de migration et le go/no-go",
+          "purpose": "Conditionner le lancement à des critères observables, à un retour arrière et à des responsables disponibles.",
+          "trigger": "Avant chaque vague de migration ou changement structurant.",
+          "owner": "Chef de projet ou manager de changement",
+          "frequency": "À chaque vague ; revue de préparation puis go/no-go",
+          "inputs": [
+            "Périmètre et dépendances",
+            "Résultats de tests",
+            "Runbook, sauvegarde, retour arrière et ressources"
+          ],
+          "steps": [
+            "Définir le périmètre inclus et exclu.",
+            "Vérifier les prérequis techniques, métier, contractuels et humains.",
+            "Tester la procédure et le retour arrière.",
+            "Documenter les critères go/no-go et les dérogations.",
+            "Faire décider l’autorité désignée et figer la chronologie."
+          ],
+          "outputs": [
+            "Checklist de préparation",
+            "Décision go/no-go",
+            "Runbook prêt à exécuter"
+          ],
+          "evidence": [
+            "Résultats de tests",
+            "Sauvegarde et test de restauration",
+            "Approbations et dérogations"
+          ],
+          "kpis": [
+            "Préparation : critères validés / critères applicables.",
+            "Retour arrière : vagues avec retour arrière testé / vagues lancées.",
+            "Stabilité : vagues sans incident majeur pendant l’hypercare / vagues terminées."
+          ],
+          "checks": [
+            "Le responsable et le suppléant sont identifiés.",
+            "La prochaine revue est datée et les actions en retard ont un propriétaire.",
+            "La preuve est consultable sans contenir de secret, de mot de passe ou de clé privée."
+          ],
+          "sheet": "07_Migrations",
+          "chapter": "Chapitre 10",
+          "template": [
+            [
+              "Vague",
+              "Périmètre, services, dépendances et responsable"
+            ],
+            [
+              "Prérequis",
+              "Tests, sauvegarde, capacité, accès et participants"
+            ],
+            [
+              "Exécution",
+              "Étapes, chronologie et points de contrôle"
+            ],
+            [
+              "Retour arrière",
+              "Déclencheur, procédure, responsable et dernier test"
+            ],
+            [
+              "Décision",
+              "Go/no-go, conditions, validateur et date"
+            ]
+          ],
+          "example": "Exemple fictif : une vague est reportée non parce que le planning glisse, mais parce que la réconciliation des données et le retour arrière n’ont pas été démontrés.",
+          "level": "Intermédiaire",
+          "duration": "45 à 60 min",
+          "participants": "Responsable SI, propriétaires des actions et représentants métier ou prestataires concernés.",
+          "related": [
+            "M08",
+            "M05",
+            "T07"
+          ],
+          "mistakes": [
+            "Démarrer sans réunir ni vérifier : Périmètre et dépendances ; Résultats de tests.",
+            "Multiplier les statuts ou les commentaires sans actualiser le responsable, la prochaine étape et l’échéance.",
+            "Clôturer sans rendre consultable cette preuve : Résultats de tests."
+          ]
+        },
+        {
+          "id": "M08",
+          "title": "Clôturer l’hypercare et capitaliser",
+          "purpose": "Vérifier la stabilité, transférer l’exploitation et transformer les enseignements en améliorations.",
+          "trigger": "Après une migration, une mise en production ou un changement majeur.",
+          "owner": "Chef de projet et responsable d’exploitation",
+          "frequency": "Quotidienne pendant l’hypercare ; clôture formelle",
+          "inputs": [
+            "Incidents et performances",
+            "Critères de sortie",
+            "Documentation, formation et sauvegardes"
+          ],
+          "steps": [
+            "Comparer les résultats aux critères de succès définis avant la bascule.",
+            "Traiter les incidents et vérifier les données avec le métier.",
+            "Mettre à jour supervision, documentation, sauvegarde et support.",
+            "Former ou confirmer la prise en charge par l’exploitation.",
+            "Clôturer avec un retour d’expérience et des actions affectées."
+          ],
+          "outputs": [
+            "Acceptation de sortie d’hypercare",
+            "Transfert d’exploitation",
+            "Retour d’expérience"
+          ],
+          "evidence": [
+            "Validation métier",
+            "Checklist de transfert",
+            "Mesures de stabilité et actions"
+          ],
+          "kpis": [
+            "Transfert : changements avec exploitation validée / changements terminés.",
+            "Capitalisation : retours d’expérience avec actions / retours réalisés.",
+            "Stabilité : critères de sortie atteints / critères définis."
+          ],
+          "checks": [
+            "Le responsable et le suppléant sont identifiés.",
+            "La prochaine revue est datée et les actions en retard ont un propriétaire.",
+            "La preuve est consultable sans contenir de secret, de mot de passe ou de clé privée."
+          ],
+          "sheet": "07_Migrations",
+          "chapter": "Chapitres 10 et 13",
+          "template": [
+            [
+              "Stabilité",
+              "Incidents, performance, données et critères de sortie"
+            ],
+            [
+              "Exploitation",
+              "Supervision, astreinte, documentation et compétences"
+            ],
+            [
+              "Protection",
+              "Sauvegarde, restauration et accès mis à jour"
+            ],
+            [
+              "Transfert",
+              "Responsable, date et validation"
+            ],
+            [
+              "Enseignements",
+              "Causes, améliorations, responsables et preuves"
+            ]
+          ],
+          "example": "Exemple fictif : le projet reste en hypercare tant que les sauvegardes de la nouvelle plateforme et la reprise par l’équipe d’exploitation ne sont pas validées.",
+          "level": "Avancé",
+          "duration": "60 à 90 min",
+          "participants": "Responsable SI, propriétaires des actions et représentants métier ou prestataires concernés.",
+          "related": [
+            "M07",
+            "M03",
+            "T09"
+          ],
+          "mistakes": [
+            "Démarrer sans réunir ni vérifier : Incidents et performances ; Critères de sortie.",
+            "Multiplier les statuts ou les commentaires sans actualiser le responsable, la prochaine étape et l’échéance.",
+            "Clôturer sans rendre consultable cette preuve : Validation métier."
+          ]
+        },
+        {
+          "id": "M09",
+          "title": "Préparer la communication de crise",
+          "purpose": "Diffuser des informations validées, adaptées aux publics et espacées selon un rythme tenu.",
+          "trigger": "Incident majeur, indisponibilité visible ou exercice de crise.",
+          "owner": "Responsable de communication de crise",
+          "frequency": "À chaque point de situation",
+          "inputs": [
+            "Faits confirmés et impacts",
+            "Liste des publics et porte-parole",
+            "Contraintes de validation et canaux de secours"
+          ],
+          "steps": [
+            "Séparer faits, hypothèses et informations encore inconnues.",
+            "Identifier les publics, leurs besoins et le canal approprié.",
+            "Faire valider le message par les responsables désignés.",
+            "Annoncer le prochain point même sans résolution.",
+            "Archiver les messages et corriger explicitement toute erreur."
+          ],
+          "outputs": [
+            "Messages cohérents",
+            "Calendrier des points de situation",
+            "Journal des validations"
+          ],
+          "evidence": [
+            "Messages horodatés",
+            "Validation du porte-parole",
+            "Chronologie des faits utilisée"
+          ],
+          "kpis": [
+            "Régularité : points tenus à l’heure annoncée / points prévus.",
+            "Validation : messages validés avant diffusion / messages diffusés.",
+            "Exactitude : corrections nécessaires, analysées au retour d’expérience."
+          ],
+          "checks": [
+            "Le responsable et le suppléant sont identifiés.",
+            "La prochaine revue est datée et les actions en retard ont un propriétaire.",
+            "La preuve est consultable sans contenir de secret, de mot de passe ou de clé privée."
+          ],
+          "sheet": "03_Incidents",
+          "chapter": "Chapitre 9",
+          "template": [
+            [
+              "Situation",
+              "Faits confirmés, impacts et inconnues"
+            ],
+            [
+              "Public",
+              "Collaborateurs, clients, partenaires ou autorités selon le cas"
+            ],
+            [
+              "Message",
+              "Contenu, canal, porte-parole et validateur"
+            ],
+            [
+              "Rythme",
+              "Heure du point actuel et du prochain point"
+            ],
+            [
+              "Trace",
+              "Message diffusé, retours et correction éventuelle"
+            ]
+          ],
+          "example": "Exemple fictif : un message interne indique le service touché, le contournement disponible, les comportements à éviter et l’heure du prochain point, sans spéculer sur la cause.",
+          "level": "Intermédiaire",
+          "duration": "45 à 60 min",
+          "participants": "Responsable SI, propriétaires des actions et représentants métier ou prestataires concernés.",
+          "related": [
+            "M03",
+            "M12",
+            "T09"
+          ],
+          "mistakes": [
+            "Démarrer sans réunir ni vérifier : Faits confirmés et impacts ; Liste des publics et porte-parole.",
+            "Multiplier les statuts ou les commentaires sans actualiser le responsable, la prochaine étape et l’échéance.",
+            "Clôturer sans rendre consultable cette preuve : Messages horodatés."
+          ]
+        },
+        {
+          "id": "M10",
+          "title": "Définir des indicateurs réellement pilotables",
+          "purpose": "Éviter les indicateurs sans source, sans responsable ou sans décision associée.",
+          "trigger": "Création ou refonte d’un tableau de bord de service.",
+          "owner": "Manager de service avec le propriétaire de la donnée",
+          "frequency": "Trimestrielle pour revoir les définitions",
+          "inputs": [
+            "Questions de pilotage",
+            "Sources de données",
+            "Seuils internes et cibles validées"
+          ],
+          "steps": [
+            "Partir d’une décision ou d’une question de service.",
+            "Écrire la formule, l’unité, la population et les exclusions.",
+            "Identifier la source, le propriétaire et la fréquence.",
+            "Tester le calcul sur une période connue.",
+            "Supprimer les indicateurs qui ne conduisent à aucune action."
+          ],
+          "outputs": [
+            "Dictionnaire d’indicateurs",
+            "Règles de calcul reproductibles",
+            "Revue des seuils"
+          ],
+          "evidence": [
+            "Définition approuvée",
+            "Exemple de calcul",
+            "Extraction source datée"
+          ],
+          "kpis": [
+            "Documentation : indicateurs avec fiche complète / indicateurs affichés.",
+            "Reproductibilité : indicateurs recalculés sans écart / indicateurs testés.",
+            "Utilité : indicateurs ayant conduit à une revue ou une action / indicateurs suivis."
+          ],
+          "checks": [
+            "Le responsable et le suppléant sont identifiés.",
+            "La prochaine revue est datée et les actions en retard ont un propriétaire.",
+            "La preuve est consultable sans contenir de secret, de mot de passe ou de clé privée."
+          ],
+          "sheet": "09_Indicateurs",
+          "chapter": "Chapitre 13",
+          "template": [
+            [
+              "Finalité",
+              "Question de pilotage et décision associée"
+            ],
+            [
+              "Calcul",
+              "Formule, unité, population et exclusions"
+            ],
+            [
+              "Donnée",
+              "Source, propriétaire, fréquence et contrôle"
+            ],
+            [
+              "Lecture",
+              "Cible interne, seuil, tendance et commentaire"
+            ],
+            [
+              "Révision",
+              "Date, changement de définition et historique"
+            ]
+          ],
+          "example": "Exemple fictif : le « taux de sauvegarde réussie » distingue les tâches réussies, les services protégés et les restaurations validées, qui ne mesurent pas la même chose.",
+          "level": "Intermédiaire",
+          "duration": "30 à 45 min",
+          "participants": "Responsable SI, propriétaires des actions et représentants métier ou prestataires concernés.",
+          "related": [
+            "M02",
+            "M06",
+            "D11"
+          ],
+          "mistakes": [
+            "Démarrer sans réunir ni vérifier : Questions de pilotage ; Sources de données.",
+            "Multiplier les statuts ou les commentaires sans actualiser le responsable, la prochaine étape et l’échéance.",
+            "Clôturer sans rendre consultable cette preuve : Définition approuvée."
+          ]
+        },
+        {
+          "id": "M11",
+          "title": "Suivre exceptions, dérogations et dette technique",
+          "purpose": "Empêcher qu’un contournement temporaire devienne un fonctionnement permanent non maîtrisé.",
+          "trigger": "Dérogation à une politique, report de traitement ou contournement technique.",
+          "owner": "Manager SI avec le propriétaire du service",
+          "frequency": "Mensuelle",
+          "inputs": [
+            "Politique ou standard interne",
+            "Motif, impacts et périmètre",
+            "Mesures compensatoires et plan de traitement"
+          ],
+          "steps": [
+            "Enregistrer l’écart et sa date de fin.",
+            "Obtenir la validation du niveau compétent.",
+            "Vérifier les mesures compensatoires.",
+            "Associer une action de sortie et une charge.",
+            "Réexaminer avant expiration et clôturer avec preuve."
+          ],
+          "outputs": [
+            "Registre des exceptions",
+            "Plan de résorption de la dette",
+            "Décisions de renouvellement ou de fin"
+          ],
+          "evidence": [
+            "Motif et validation",
+            "Contrôle compensatoire",
+            "Preuve de traitement"
+          ],
+          "kpis": [
+            "Expiration : exceptions expirées non traitées.",
+            "Résorption : exceptions closes par correction / exceptions closes.",
+            "Compensation : contrôles compensatoires testés / contrôles prévus."
+          ],
+          "checks": [
+            "Le responsable et le suppléant sont identifiés.",
+            "La prochaine revue est datée et les actions en retard ont un propriétaire.",
+            "La preuve est consultable sans contenir de secret, de mot de passe ou de clé privée."
+          ],
+          "sheet": "02_Actions_90j",
+          "chapter": "Chapitres 1, 8 et 15",
+          "template": [
+            [
+              "Écart",
+              "Standard, périmètre, motif et date de début"
+            ],
+            [
+              "Risque",
+              "Impact, service et scénario"
+            ],
+            [
+              "Compensation",
+              "Mesure, contrôle et responsable"
+            ],
+            [
+              "Échéance",
+              "Date de fin et autorité de renouvellement"
+            ],
+            [
+              "Sortie",
+              "Action, charge, preuve et clôture"
+            ]
+          ],
+          "example": "Exemple fictif : l’usage temporaire d’un compte partagé est remplacé par des comptes nominatifs ; la dérogation n’est close qu’après vérification des accès effectifs.",
+          "level": "Essentiel",
+          "duration": "30 à 45 min",
+          "participants": "Responsable SI, propriétaires des actions et représentants métier ou prestataires concernés.",
+          "related": [
+            "M01",
+            "M12",
+            "T12"
+          ],
+          "mistakes": [
+            "Démarrer sans réunir ni vérifier : Politique ou standard interne ; Motif, impacts et périmètre.",
+            "Multiplier les statuts ou les commentaires sans actualiser le responsable, la prochaine étape et l’échéance.",
+            "Clôturer sans rendre consultable cette preuve : Motif et validation."
+          ]
+        },
+        {
+          "id": "M12",
+          "title": "Produire la revue mensuelle pour la direction",
+          "purpose": "Synthétiser les faits, tendances, décisions et besoins d’arbitrage en quelques pages.",
+          "trigger": "Préparation du comité de direction ou du point mensuel sponsor.",
+          "owner": "Manager SI",
+          "frequency": "Mensuelle",
+          "inputs": [
+            "Tableau de bord et dictionnaire",
+            "Risques, incidents et changements",
+            "Budget, contrats et plan d’actions"
+          ],
+          "steps": [
+            "Vérifier la fraîcheur et la cohérence des données.",
+            "Sélectionner les écarts et événements ayant un impact métier.",
+            "Présenter les tendances et leurs causes connues.",
+            "Formuler chaque décision attendue avec options et recommandation.",
+            "Mettre à jour le journal des décisions après la revue."
+          ],
+          "outputs": [
+            "Note de direction",
+            "Demandes d’arbitrage",
+            "Journal des décisions actualisé"
+          ],
+          "evidence": [
+            "Support daté",
+            "Sources des indicateurs",
+            "Compte rendu validé"
+          ],
+          "kpis": [
+            "Fiabilité : chiffres reliés à une source / chiffres présentés.",
+            "Orientation : points d’alerte avec recommandation / points d’alerte.",
+            "Suivi : décisions intégrées au plan / décisions prises."
+          ],
+          "checks": [
+            "Le responsable et le suppléant sont identifiés.",
+            "La prochaine revue est datée et les actions en retard ont un propriétaire.",
+            "La preuve est consultable sans contenir de secret, de mot de passe ou de clé privée."
+          ],
+          "sheet": "08_Reunions",
+          "chapter": "Synthèse dirigeants et chapitre 15",
+          "template": [
+            [
+              "Synthèse",
+              "Fait, impact métier, tendance et commentaire"
+            ],
+            [
+              "Priorités",
+              "Risques, incidents, projets et décisions"
+            ],
+            [
+              "Valeur",
+              "Coûts, service, capacité et bénéfices observés"
+            ],
+            [
+              "Arbitrage",
+              "Options, recommandation et décision attendue"
+            ],
+            [
+              "Suivi",
+              "Responsable, échéance et preuve"
+            ]
+          ],
+          "example": "Exemple fictif : la note ne se limite pas à « sauvegarde au vert » ; elle signale le service critique dont la restauration n’a pas encore été testée et propose une date d’exercice.",
+          "level": "Avancé",
+          "duration": "45 à 60 min",
+          "participants": "Responsable SI, propriétaires des actions et représentants métier ou prestataires concernés.",
+          "related": [
+            "M03",
+            "M09",
+            "D11"
+          ],
+          "mistakes": [
+            "Démarrer sans réunir ni vérifier : Tableau de bord et dictionnaire ; Risques, incidents et changements.",
+            "Multiplier les statuts ou les commentaires sans actualiser le responsable, la prochaine étape et l’échéance.",
+            "Clôturer sans rendre consultable cette preuve : Support daté."
+          ]
+        }
+      ],
+      "paths": [
+        {
+          "situation": "Les priorités avancent sans visibilité",
+          "sequence": "M01 → M02 → M10",
+          "outcome": "Plan responsabilisé, rituel de revue et indicateurs reliés aux décisions."
+        },
+        {
+          "situation": "Un incident majeur vient de se produire",
+          "sequence": "M03 → M09 → M12",
+          "outcome": "Rétablissement validé, communication coordonnée et actions de prévention."
+        },
+        {
+          "situation": "Une migration approche",
+          "sequence": "M07 → M05 → M08",
+          "outcome": "Go/no-go documenté, retour arrière, hypercare et transfert au fonctionnement courant."
+        },
+        {
+          "situation": "Les accès suivent mal les mouvements",
+          "sequence": "M04 → M05 → M03",
+          "outcome": "Mouvements tracés, accès prestataires revus et écarts traités."
+        }
+      ],
+      "methods": [
+        {
+          "name": "QQOQCCP / 5W2H",
+          "description": "Cadrer qui, quoi, où, quand, comment, combien et pourquoi avant de lancer une action ou une migration.",
+          "tools": "M01, M07"
+        },
+        {
+          "name": "5 Pourquoi et Ishikawa",
+          "description": "Explorer les causes sans s’arrêter au premier symptôme ; conserver les hypothèses et les faits qui les confirment.",
+          "tools": "M03, M09"
+        },
+        {
+          "name": "PDCA",
+          "description": "Préparer, réaliser, vérifier puis ajuster. Une boucle se termine par une décision et une nouvelle base de travail.",
+          "tools": "M02, M10"
+        },
+        {
+          "name": "Kanban",
+          "description": "Visualiser le flux et limiter le travail en cours. Conserver responsable, prochaine étape et preuve sur chaque élément.",
+          "tools": "M01, M11"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "Preuve",
+          "definition": "Élément daté et consultable permettant à un tiers de vérifier le résultat, sans contenir de secret."
+        },
+        {
+          "term": "RTO",
+          "definition": "Durée cible de rétablissement d’un service après une interruption, validée avec le métier."
+        },
+        {
+          "term": "RPO",
+          "definition": "Perte de données maximale admissible exprimée dans le temps, validée avec le métier."
+        },
+        {
+          "term": "Mode dégradé",
+          "definition": "Organisation temporaire permettant de maintenir tout ou partie du service lorsque le fonctionnement normal est indisponible."
+        },
+        {
+          "term": "Responsable",
+          "definition": "Personne qui pilote le résultat et actualise le suivi ; elle peut déléguer l’exécution, pas la redevabilité."
+        },
+        {
+          "term": "Validateur",
+          "definition": "Personne habilitée à vérifier le résultat et la preuve avant clôture."
+        },
+        {
+          "term": "Risque résiduel",
+          "definition": "Niveau de risque restant après traitement, soumis à acceptation ou à une nouvelle action."
+        },
+        {
+          "term": "Réversibilité",
+          "definition": "Capacité à changer de solution ou de prestataire et à récupérer données, configurations et savoir-faire."
+        },
+        {
+          "term": "Hypercare",
+          "definition": "Période de surveillance renforcée après une bascule, avec critères de sortie explicites."
+        },
+        {
+          "term": "Runbook",
+          "definition": "Procédure opérationnelle testée décrivant déclenchement, étapes, contrôles, escalade et retour arrière."
+        }
+      ]
+    },
+    {
+      "key": "it",
+      "title": "Boîte d’outils de l’équipe IT",
+      "subtitle": "Exploiter, contrôler, restaurer et prouver",
+      "audience": "Administrateurs, ingénieurs systèmes et réseaux, responsables sécurité et support",
+      "color": "8C4E22",
+      "intro": "Ce volet fournit des procédures de contrôle et d’exécution. Les seuils et délais sont des choix internes à adapter à la criticité. Aucune fiche ne doit contenir de mot de passe, jeton, clé privée, secret de coffre ou donnée personnelle inutile.",
+      "deployment": [
+        [
+          "Jours 1 à 30",
+          "Réconcilier les actifs et comptes, traiter les échecs de sauvegarde, sécuriser les départs et organiser les preuves."
+        ],
+        [
+          "Jours 31 à 60",
+          "Tester les restaurations, prioriser les vulnérabilités, fiabiliser les changements et rendre les alertes actionnables."
+        ],
+        [
+          "Jours 61 à 90",
+          "Exercer la réponse à incident, anticiper les cycles de vie et automatiser uniquement des procédures maîtrisées."
+        ]
+      ],
+      "tools": [
+        {
+          "id": "T01",
+          "title": "Maintenir l’inventaire des actifs et des dépendances",
+          "purpose": "Disposer d’un référentiel exploitable pour la sécurité, la capacité, les changements et la reprise.",
+          "trigger": "Création, modification ou retrait d’un actif ; revue périodique de cohérence.",
+          "owner": "Responsable d’exploitation",
+          "frequency": "Mise à jour continue ; réconciliation mensuelle",
+          "inputs": [
+            "Inventaires techniques et contrats",
+            "Supervision et annuaires",
+            "Cartographie des services"
+          ],
+          "steps": [
+            "Identifier chaque actif par un identifiant stable et un propriétaire.",
+            "Rattacher l’actif à un service, un environnement et une criticité.",
+            "Consigner version, support, emplacement, dépendances et contrat.",
+            "Réconcilier plusieurs sources sans écraser les écarts.",
+            "Planifier le retrait et supprimer les accès associés."
+          ],
+          "outputs": [
+            "Inventaire réconcilié",
+            "Écarts à traiter",
+            "Calendrier de cycle de vie"
+          ],
+          "evidence": [
+            "Sources et date de réconciliation",
+            "Validation du propriétaire",
+            "Preuve de retrait ou de mise à jour"
+          ],
+          "kpis": [
+            "Couverture : actifs rattachés à un propriétaire et un service / actifs recensés.",
+            "Fraîcheur : actifs revus dans le délai interne / actifs actifs.",
+            "Cycle de vie : actifs avec date de fin de support connue / actifs concernés."
+          ],
+          "checks": [
+            "Le responsable et le suppléant sont identifiés.",
+            "La prochaine revue est datée et les actions en retard ont un propriétaire.",
+            "La preuve est consultable sans contenir de secret, de mot de passe ou de clé privée."
+          ],
+          "sheet": "02_Actifs",
+          "chapter": "Chapitres 2, 4 et 13",
+          "template": [
+            [
+              "Identité",
+              "Identifiant, nom, type, environnement et propriétaire"
+            ],
+            [
+              "Service",
+              "Service métier, criticité et dépendances"
+            ],
+            [
+              "Technique",
+              "Version, emplacement, capacité et configuration de référence"
+            ],
+            [
+              "Cycle de vie",
+              "Support, contrat, renouvellement et retrait"
+            ],
+            [
+              "Revue",
+              "Source, dernière réconciliation, écart et action"
+            ]
+          ],
+          "example": "Exemple fictif : une machine virtuelle est rattachée au service facturation, à sa baie de stockage, à son annuaire et à une date de fin de support ; aucun secret n’est enregistré.",
+          "level": "Essentiel",
+          "duration": "45 à 60 min",
+          "participants": "Responsable d’exploitation, contributeurs techniques et propriétaire du service pour la validation.",
+          "related": [
+            "T02",
+            "T11",
+            "D01"
+          ],
+          "mistakes": [
+            "Démarrer sans réunir ni vérifier : Inventaires techniques et contrats ; Supervision et annuaires.",
+            "Multiplier les statuts ou les commentaires sans actualiser le responsable, la prochaine étape et l’échéance.",
+            "Clôturer sans rendre consultable cette preuve : Sources et date de réconciliation."
+          ]
+        },
+        {
+          "id": "T02",
+          "title": "Revoir les comptes et les privilèges",
+          "purpose": "Vérifier que chaque compte reste nécessaire, nominatif ou justifié, protégé et limité à sa fonction.",
+          "trigger": "Revue planifiée, changement de rôle, départ, incident ou détection d’anomalie.",
+          "owner": "Administrateur des identités avec propriétaire de l’application",
+          "frequency": "Mensuelle pour les privilèges élevés ; trimestrielle pour les autres",
+          "inputs": [
+            "Export des comptes et groupes",
+            "Référentiel des personnes et prestataires",
+            "Politique interne MFA, privilèges et comptes d’urgence"
+          ],
+          "steps": [
+            "Rapprocher les comptes des propriétaires et des mouvements.",
+            "Examiner privilèges effectifs, comptes techniques et accès externes.",
+            "Contrôler MFA, coffre, rotation et accès conditionnel selon la politique.",
+            "Proposer conservation, réduction, désactivation ou suppression.",
+            "Faire valider les décisions et vérifier leur application."
+          ],
+          "outputs": [
+            "Revue de comptes signée",
+            "Actions de correction",
+            "Exceptions limitées et datées"
+          ],
+          "evidence": [
+            "Export daté sans secret",
+            "Décision du propriétaire",
+            "Preuve de modification des droits"
+          ],
+          "kpis": [
+            "Propriété : comptes rattachés à un propriétaire / comptes actifs.",
+            "Traitement : revues closes avec décision / comptes à revoir.",
+            "Privilèges : comptes à privilèges avec justification et protection validées / comptes à privilèges."
+          ],
+          "checks": [
+            "Le responsable et le suppléant sont identifiés.",
+            "La prochaine revue est datée et les actions en retard ont un propriétaire.",
+            "La preuve est consultable sans contenir de secret, de mot de passe ou de clé privée."
+          ],
+          "sheet": "03_Comptes",
+          "chapter": "Chapitres 6 et 8",
+          "template": [
+            [
+              "Compte",
+              "Identifiant, type, propriétaire et service"
+            ],
+            [
+              "Finalité",
+              "Rôle, environnement et justification"
+            ],
+            [
+              "Droits",
+              "Groupes, permissions effectives et moindre privilège"
+            ],
+            [
+              "Protection",
+              "MFA, coffre, rotation et dernière activité"
+            ],
+            [
+              "Décision",
+              "Conserver, réduire, désactiver, validateur et preuve"
+            ]
+          ],
+          "example": "Exemple fictif : un compte technique est conservé parce qu’il porte une tâche documentée, mais ses droits sont réduits et sa surveillance est rattachée à un propriétaire.",
+          "level": "Essentiel",
+          "duration": "30 à 45 min",
+          "participants": "Responsable d’exploitation, contributeurs techniques et propriétaire du service pour la validation.",
+          "related": [
+            "T03",
+            "T10",
+            "M04"
+          ],
+          "mistakes": [
+            "Démarrer sans réunir ni vérifier : Export des comptes et groupes ; Référentiel des personnes et prestataires.",
+            "Multiplier les statuts ou les commentaires sans actualiser le responsable, la prochaine étape et l’échéance.",
+            "Clôturer sans rendre consultable cette preuve : Export daté sans secret."
+          ]
+        },
+        {
+          "id": "T03",
+          "title": "Exécuter et contrôler les mouvements d’accès",
+          "purpose": "Traduire chaque arrivée, mobilité ou départ en actions techniques exhaustives et vérifiables.",
+          "trigger": "Demande validée de mouvement ou alerte sur un accès résiduel.",
+          "owner": "Administrateur IAM ou support IT",
+          "frequency": "À chaque mouvement ; contrôle quotidien des départs urgents",
+          "inputs": [
+            "Ticket approuvé et date d’effet",
+            "Modèle de rôle",
+            "Inventaire des applications, appareils, groupes et partages"
+          ],
+          "steps": [
+            "Vérifier l’identité, le type de mouvement et l’approbation.",
+            "Appliquer ou retirer les droits selon le rôle et les exceptions.",
+            "Traiter sessions, jetons, appareils, partages et accès distants.",
+            "Effectuer un second contrôle sur les accès sensibles.",
+            "Clôturer avec les preuves et signaler tout écart au manager."
+          ],
+          "outputs": [
+            "Accès provisionnés ou révoqués",
+            "Matériel et sessions traités",
+            "Écarts remontés"
+          ],
+          "evidence": [
+            "Ticket approuvé",
+            "Checklist technique horodatée",
+            "Contrôle des droits effectifs"
+          ],
+          "kpis": [
+            "Ponctualité : révocations effectuées à la date d’effet / révocations demandées.",
+            "Exhaustivité : mouvements avec toutes les étapes contrôlées / mouvements clos.",
+            "Résidu : accès résiduels détectés après départ, traités comme incident."
+          ],
+          "checks": [
+            "Le responsable et le suppléant sont identifiés.",
+            "La prochaine revue est datée et les actions en retard ont un propriétaire.",
+            "La preuve est consultable sans contenir de secret, de mot de passe ou de clé privée."
+          ],
+          "sheet": "03_Comptes",
+          "chapter": "Chapitre 6",
+          "template": [
+            [
+              "Demande",
+              "Ticket, mouvement, date d’effet et approbateur"
+            ],
+            [
+              "Provisionnement",
+              "Comptes, groupes, applications, matériel et accès distant"
+            ],
+            [
+              "Révocation",
+              "Sessions, jetons, partages, certificats et services externes"
+            ],
+            [
+              "Contrôle",
+              "Vérification indépendante et écarts"
+            ],
+            [
+              "Clôture",
+              "Date, opérateur, validateur et preuve"
+            ]
+          ],
+          "example": "Exemple fictif : le départ d’un prestataire couvre son compte d’annuaire, ses sessions distantes, ses accès au portail fournisseur et la restitution du matériel.",
+          "level": "Intermédiaire",
+          "duration": "45 à 60 min",
+          "participants": "Responsable d’exploitation, contributeurs techniques et propriétaire du service pour la validation.",
+          "related": [
+            "T02",
+            "T10",
+            "M04"
+          ],
+          "mistakes": [
+            "Démarrer sans réunir ni vérifier : Ticket approuvé et date d’effet ; Modèle de rôle.",
+            "Multiplier les statuts ou les commentaires sans actualiser le responsable, la prochaine étape et l’échéance.",
+            "Clôturer sans rendre consultable cette preuve : Ticket approuvé."
+          ]
+        },
+        {
+          "id": "T04",
+          "title": "Exploiter la sauvegarde et traiter les échecs",
+          "purpose": "Vérifier que les périmètres protégés, les copies et les échecs sont examinés chaque jour.",
+          "trigger": "Après chaque cycle de sauvegarde ou modification du périmètre.",
+          "owner": "Responsable sauvegarde",
+          "frequency": "Quotidienne ; revue hebdomadaire des tendances",
+          "inputs": [
+            "Politique de sauvegarde",
+            "Inventaire des services et données",
+            "Rapports de tâches, capacité et rétention"
+          ],
+          "steps": [
+            "Comparer les actifs protégés au périmètre attendu.",
+            "Examiner les tâches en échec, partielles et sans exécution.",
+            "Contrôler capacité, rétention, immutabilité et copies selon la politique.",
+            "Corriger ou escalader avec un responsable et une échéance.",
+            "Programmer les tests de restauration pour les services concernés."
+          ],
+          "outputs": [
+            "Revue quotidienne",
+            "Incidents de sauvegarde",
+            "Périmètre de protection à jour"
+          ],
+          "evidence": [
+            "Rapport de tâches",
+            "Ticket de correction",
+            "Preuve de copie ou de rétention sans donnée sensible"
+          ],
+          "kpis": [
+            "Exécution : tâches réussies / tâches attendues, avec périmètre précisé.",
+            "Protection : services avec politique conforme / services à protéger.",
+            "Échecs : échecs corrigés dans le délai interne / échecs détectés."
+          ],
+          "checks": [
+            "Le responsable et le suppléant sont identifiés.",
+            "La prochaine revue est datée et les actions en retard ont un propriétaire.",
+            "La preuve est consultable sans contenir de secret, de mot de passe ou de clé privée."
+          ],
+          "sheet": "04_Sauvegardes",
+          "chapter": "Chapitre 7",
+          "template": [
+            [
+              "Périmètre",
+              "Service, données, politique et exclusions validées"
+            ],
+            [
+              "Exécution",
+              "Dernier cycle, résultat, durée et erreur"
+            ],
+            [
+              "Copies",
+              "Rétention, emplacement, immutabilité et capacité"
+            ],
+            [
+              "Incident",
+              "Cause, action, responsable et échéance"
+            ],
+            [
+              "Revue",
+              "Contrôle, date, opérateur et test de restauration associé"
+            ]
+          ],
+          "example": "Exemple fictif : une tâche affichée « réussie » ne clôt pas le contrôle si une base récemment créée n’appartient à aucune politique de protection.",
+          "level": "Intermédiaire",
+          "duration": "60 à 90 min",
+          "participants": "Responsable d’exploitation, contributeurs techniques et propriétaire du service pour la validation.",
+          "related": [
+            "T05",
+            "T10",
+            "D08"
+          ],
+          "mistakes": [
+            "Démarrer sans réunir ni vérifier : Politique de sauvegarde ; Inventaire des services et données.",
+            "Multiplier les statuts ou les commentaires sans actualiser le responsable, la prochaine étape et l’échéance.",
+            "Clôturer sans rendre consultable cette preuve : Rapport de tâches."
+          ]
+        },
+        {
+          "id": "T05",
+          "title": "Tester une restauration et mesurer RTO/RPO",
+          "purpose": "Démontrer qu’un service et ses données peuvent être restaurés, réconciliés et validés.",
+          "trigger": "Test planifié, après échec de sauvegarde, changement majeur ou incident.",
+          "owner": "Responsable continuité avec administrateur et métier",
+          "frequency": "Selon la criticité ; au moins à chaque changement significatif",
+          "inputs": [
+            "Scénario et périmètre",
+            "Objectifs RTO/RPO validés",
+            "Copie, environnement isolé, accès et runbook"
+          ],
+          "steps": [
+            "Définir la perte simulée et les critères de succès.",
+            "Choisir le point de restauration et vérifier son intégrité.",
+            "Chronométrer les étapes et consigner les obstacles.",
+            "Réconcilier les données et faire tester les fonctions métier.",
+            "Comparer les résultats aux objectifs et ouvrir les actions."
+          ],
+          "outputs": [
+            "Rapport de restauration",
+            "RTO/RPO mesurés",
+            "Actions de correction et prochaine date"
+          ],
+          "evidence": [
+            "Chronologie horodatée",
+            "Journaux et résultats techniques",
+            "Validation métier et réconciliation"
+          ],
+          "kpis": [
+            "Réussite : tests avec service et données validés / tests réalisés.",
+            "Objectifs : tests respectant RTO et RPO / tests mesurés.",
+            "Correction : écarts avec action clôturée et nouveau test / écarts identifiés."
+          ],
+          "checks": [
+            "Le responsable et le suppléant sont identifiés.",
+            "La prochaine revue est datée et les actions en retard ont un propriétaire.",
+            "La preuve est consultable sans contenir de secret, de mot de passe ou de clé privée."
+          ],
+          "sheet": "05_Tests_Restauration",
+          "chapter": "Chapitre 7",
+          "template": [
+            [
+              "Scénario",
+              "Perte simulée, service, périmètre et participants"
+            ],
+            [
+              "Copie",
+              "Point de restauration, ancienneté et intégrité"
+            ],
+            [
+              "Chronologie",
+              "Alerte, décision, reconstruction, validation et ouverture"
+            ],
+            [
+              "Résultat",
+              "RTO, RPO, fonctions validées et données réconciliées"
+            ],
+            [
+              "Écarts",
+              "Cause, action, responsable, preuve et nouveau test"
+            ]
+          ],
+          "example": "Exemple fictif : le rapport distingue le temps de restauration technique du délai total jusqu’à la validation métier, et conserve l’écart entre les deux.",
+          "level": "Intermédiaire",
+          "duration": "45 à 60 min",
+          "participants": "Responsable d’exploitation, contributeurs techniques et propriétaire du service pour la validation.",
+          "related": [
+            "T04",
+            "T10",
+            "D08"
+          ],
+          "mistakes": [
+            "Démarrer sans réunir ni vérifier : Scénario et périmètre ; Objectifs RTO/RPO validés.",
+            "Multiplier les statuts ou les commentaires sans actualiser le responsable, la prochaine étape et l’échéance.",
+            "Clôturer sans rendre consultable cette preuve : Chronologie horodatée."
+          ]
+        },
+        {
+          "id": "T06",
+          "title": "Prioriser vulnérabilités et correctifs",
+          "purpose": "Traiter les expositions selon le service, l’exploitation connue, l’exposition et les contraintes de changement.",
+          "trigger": "Nouveau scan, avis de sécurité, actif modifié ou fenêtre de maintenance.",
+          "owner": "Responsable sécurité avec propriétaire de l’actif",
+          "frequency": "Revue hebdomadaire ; traitement selon la politique interne",
+          "inputs": [
+            "Inventaire et criticité",
+            "Scans et avis éditeur",
+            "Sources internes sur l’exposition et les changements"
+          ],
+          "steps": [
+            "Dédupliquer les constats et les rattacher aux bons actifs.",
+            "Vérifier la pertinence, l’exposition et l’exploitation connue.",
+            "Définir correction, atténuation ou acceptation avec échéance interne.",
+            "Tester et déployer par le processus de changement.",
+            "Revérifier l’actif et conserver la preuve ou l’exception."
+          ],
+          "outputs": [
+            "File de traitement priorisée",
+            "Correctifs ou atténuations",
+            "Exceptions datées"
+          ],
+          "evidence": [
+            "Rapport de scan",
+            "Ticket de changement",
+            "Nouveau contrôle après traitement"
+          ],
+          "kpis": [
+            "Traitement : vulnérabilités closes dans le délai interne / vulnérabilités échues.",
+            "Vérification : corrections avec contrôle postérieur / corrections déployées.",
+            "Exception : vulnérabilités acceptées avec échéance / vulnérabilités acceptées."
+          ],
+          "checks": [
+            "Le responsable et le suppléant sont identifiés.",
+            "La prochaine revue est datée et les actions en retard ont un propriétaire.",
+            "La preuve est consultable sans contenir de secret, de mot de passe ou de clé privée."
+          ],
+          "sheet": "06_Vulnerabilites",
+          "chapter": "Chapitre 8",
+          "template": [
+            [
+              "Constat",
+              "Identifiant, actif, service et source"
+            ],
+            [
+              "Priorité",
+              "Criticité, exposition, exploitation et contraintes"
+            ],
+            [
+              "Traitement",
+              "Correction, atténuation, acceptation et échéance"
+            ],
+            [
+              "Déploiement",
+              "Changement, test, retour arrière et responsable"
+            ],
+            [
+              "Preuve",
+              "Nouveau scan, contrôle manuel ou exception"
+            ]
+          ],
+          "example": "Exemple fictif : la sévérité technique ne suffit pas à prioriser ; l’exposition réelle, le service touché et les mesures déjà présentes sont documentés.",
+          "level": "Avancé",
+          "duration": "30 à 45 min",
+          "participants": "Responsable d’exploitation, contributeurs techniques et propriétaire du service pour la validation.",
+          "related": [
+            "T01",
+            "T07",
+            "D02"
+          ],
+          "mistakes": [
+            "Démarrer sans réunir ni vérifier : Inventaire et criticité ; Scans et avis éditeur.",
+            "Multiplier les statuts ou les commentaires sans actualiser le responsable, la prochaine étape et l’échéance.",
+            "Clôturer sans rendre consultable cette preuve : Rapport de scan."
+          ]
+        },
+        {
+          "id": "T07",
+          "title": "Exécuter un changement avec retour arrière",
+          "purpose": "Rendre chaque changement reproductible, testable, réversible et traçable.",
+          "trigger": "Mise en production, migration, correctif significatif ou changement de configuration.",
+          "owner": "Responsable du changement",
+          "frequency": "À chaque changement",
+          "inputs": [
+            "Demande approuvée",
+            "Runbook et dépendances",
+            "Sauvegarde, tests, fenêtre et participants"
+          ],
+          "steps": [
+            "Décrire le résultat attendu et le point de non-retour.",
+            "Vérifier sauvegarde, accès, capacité et retour arrière.",
+            "Exécuter les étapes avec contrôles et horodatage.",
+            "Faire valider les tests techniques et métier.",
+            "Surveiller, documenter et clôturer ou revenir en arrière selon les critères."
+          ],
+          "outputs": [
+            "Changement exécuté ou annulé proprement",
+            "Preuves de test",
+            "Documentation et supervision à jour"
+          ],
+          "evidence": [
+            "Runbook horodaté",
+            "Résultats de tests",
+            "Validation métier ou preuve de retour arrière"
+          ],
+          "kpis": [
+            "Préparation : changements avec retour arrière défini / changements à risque.",
+            "Réussite : changements sans incident ni retour arrière / changements exécutés.",
+            "Traçabilité : changements avec tests et validation / changements clos."
+          ],
+          "checks": [
+            "Le responsable et le suppléant sont identifiés.",
+            "La prochaine revue est datée et les actions en retard ont un propriétaire.",
+            "La preuve est consultable sans contenir de secret, de mot de passe ou de clé privée."
+          ],
+          "sheet": "07_Changements",
+          "chapter": "Chapitres 10 et 13",
+          "template": [
+            [
+              "Objet",
+              "Résultat, périmètre, responsable et fenêtre"
+            ],
+            [
+              "Préparation",
+              "Sauvegarde, dépendances, tests et participants"
+            ],
+            [
+              "Exécution",
+              "Étapes, durées, contrôles et point de non-retour"
+            ],
+            [
+              "Retour arrière",
+              "Déclencheur, étapes et responsable"
+            ],
+            [
+              "Clôture",
+              "Tests, surveillance, documentation et preuve"
+            ]
+          ],
+          "example": "Exemple fictif : le runbook prévoit le contrôle de la sauvegarde avant modification, un test fonctionnel après bascule et un critère explicite de retour arrière.",
+          "level": "Intermédiaire",
+          "duration": "45 à 60 min",
+          "participants": "Responsable d’exploitation, contributeurs techniques et propriétaire du service pour la validation.",
+          "related": [
+            "T08",
+            "T09",
+            "M07"
+          ],
+          "mistakes": [
+            "Démarrer sans réunir ni vérifier : Demande approuvée ; Runbook et dépendances.",
+            "Multiplier les statuts ou les commentaires sans actualiser le responsable, la prochaine étape et l’échéance.",
+            "Clôturer sans rendre consultable cette preuve : Runbook horodaté."
+          ]
+        },
+        {
+          "id": "T08",
+          "title": "Construire une supervision qui conduit à l’action",
+          "purpose": "Transformer les alertes en événements qualifiés, affectés et traités, tout en réduisant le bruit.",
+          "trigger": "Nouvelle alerte, incident, revue de supervision ou changement de service.",
+          "owner": "Responsable supervision",
+          "frequency": "Revue hebdomadaire des alertes ; mensuelle des règles",
+          "inputs": [
+            "Cartographie des services",
+            "Mesures techniques et journaux",
+            "Runbooks, seuils internes et responsabilités"
+          ],
+          "steps": [
+            "Associer chaque alerte à un service et à un symptôme utile.",
+            "Documenter seuil interne, durée, sévérité et exclusions.",
+            "Définir le destinataire, le runbook et l’escalade.",
+            "Tester l’alerte et sa récupération.",
+            "Analyser les faux positifs et les alertes sans action."
+          ],
+          "outputs": [
+            "Catalogue d’alertes",
+            "Runbooks associés",
+            "Plan de réduction du bruit"
+          ],
+          "evidence": [
+            "Configuration exportée",
+            "Test d’alerte",
+            "Ticket et analyse de récurrence"
+          ],
+          "kpis": [
+            "Exploitabilité : alertes avec runbook et responsable / alertes actives.",
+            "Bruit : alertes sans action utile / alertes reçues, par règle.",
+            "Couverture : services critiques avec alertes essentielles testées / services critiques."
+          ],
+          "checks": [
+            "Le responsable et le suppléant sont identifiés.",
+            "La prochaine revue est datée et les actions en retard ont un propriétaire.",
+            "La preuve est consultable sans contenir de secret, de mot de passe ou de clé privée."
+          ],
+          "sheet": "08_Alertes",
+          "chapter": "Chapitre 13",
+          "template": [
+            [
+              "Alerte",
+              "Nom, service, symptôme et impact"
+            ],
+            [
+              "Déclenchement",
+              "Mesure, seuil interne, durée et sévérité"
+            ],
+            [
+              "Réponse",
+              "Destinataire, runbook, escalade et délai interne"
+            ],
+            [
+              "Test",
+              "Date, scénario, résultat et récupération"
+            ],
+            [
+              "Amélioration",
+              "Bruit, faux positifs, action et revue"
+            ]
+          ],
+          "example": "Exemple fictif : une alerte d’espace disque précise le service impacté, le seuil interne, la procédure d’analyse et la personne à escalader, au lieu d’envoyer un message générique.",
+          "level": "Avancé",
+          "duration": "60 à 90 min",
+          "participants": "Responsable d’exploitation, contributeurs techniques et propriétaire du service pour la validation.",
+          "related": [
+            "T09",
+            "T11",
+            "M10"
+          ],
+          "mistakes": [
+            "Démarrer sans réunir ni vérifier : Cartographie des services ; Mesures techniques et journaux.",
+            "Multiplier les statuts ou les commentaires sans actualiser le responsable, la prochaine étape et l’échéance.",
+            "Clôturer sans rendre consultable cette preuve : Configuration exportée."
+          ]
+        },
+        {
+          "id": "T09",
+          "title": "Conduire la réponse technique à un incident",
+          "purpose": "Préserver les faits, contenir le risque, rétablir le service et préparer le retour d’expérience.",
+          "trigger": "Alerte de sécurité, indisponibilité ou comportement anormal.",
+          "owner": "Responsable technique d’incident",
+          "frequency": "À chaque incident ; revue à la clôture",
+          "inputs": [
+            "Alertes, journaux et chronologie",
+            "Services, actifs et contacts",
+            "Runbooks de confinement, sauvegarde et reprise"
+          ],
+          "steps": [
+            "Qualifier le périmètre sans détruire les éléments utiles.",
+            "Coordonner confinement et continuité avec le responsable d’incident.",
+            "Consigner actions, décisions, heures et preuves.",
+            "Rétablir à partir d’un état connu et faire valider le service.",
+            "Surveiller, documenter et transférer les causes au problème."
+          ],
+          "outputs": [
+            "Chronologie technique",
+            "Service rétabli et surveillé",
+            "Actions de sécurisation"
+          ],
+          "evidence": [
+            "Journaux et exports protégés",
+            "Journal des actions",
+            "Validation de reprise"
+          ],
+          "kpis": [
+            "Traçabilité : incidents majeurs avec chronologie complète / incidents majeurs.",
+            "Reprise : incidents avec validation technique et métier / incidents rétablis.",
+            "Suivi : actions de sécurisation avec preuve / actions closes."
+          ],
+          "checks": [
+            "Le responsable et le suppléant sont identifiés.",
+            "La prochaine revue est datée et les actions en retard ont un propriétaire.",
+            "La preuve est consultable sans contenir de secret, de mot de passe ou de clé privée."
+          ],
+          "sheet": "09_Incidents_IT",
+          "chapter": "Chapitres 8 et 9",
+          "template": [
+            [
+              "Qualification",
+              "Périmètre, service, gravité interne et éléments initiaux"
+            ],
+            [
+              "Confinement",
+              "Action, effet attendu, risque et autorisation"
+            ],
+            [
+              "Investigation",
+              "Faits, hypothèses, sources et horodatage"
+            ],
+            [
+              "Reprise",
+              "État connu, reconstruction, validation et surveillance"
+            ],
+            [
+              "Clôture",
+              "Preuves, documentation, problème et actions"
+            ]
+          ],
+          "example": "Exemple fictif : l’équipe consigne l’heure d’isolation d’un compte et la source de l’alerte ; les jetons ou mots de passe ne sont jamais copiés dans le ticket.",
+          "level": "Intermédiaire",
+          "duration": "45 à 60 min",
+          "participants": "Responsable d’exploitation, contributeurs techniques et propriétaire du service pour la validation.",
+          "related": [
+            "T06",
+            "T10",
+            "M03"
+          ],
+          "mistakes": [
+            "Démarrer sans réunir ni vérifier : Alertes, journaux et chronologie ; Services, actifs et contacts.",
+            "Multiplier les statuts ou les commentaires sans actualiser le responsable, la prochaine étape et l’échéance.",
+            "Clôturer sans rendre consultable cette preuve : Journaux et exports protégés."
+          ]
+        },
+        {
+          "id": "T10",
+          "title": "Organiser les preuves et la documentation minimale",
+          "purpose": "Rendre les contrôles vérifiables et transmissibles sans exposer de secrets.",
+          "trigger": "Clôture d’un contrôle, d’un changement, d’un incident ou d’un test.",
+          "owner": "Chaque responsable de contrôle ; revue par l’administrateur documentaire",
+          "frequency": "Continue ; revue mensuelle des éléments incomplets",
+          "inputs": [
+            "Registres et tickets",
+            "Exports techniques et validations",
+            "Convention de nommage et règles d’accès"
+          ],
+          "steps": [
+            "Identifier la preuve attendue avant le contrôle.",
+            "Conserver un extrait suffisant, daté et relié à l’objet.",
+            "Masquer secrets, données personnelles inutiles et contenus sensibles.",
+            "Enregistrer propriétaire, emplacement, date et période de conservation interne.",
+            "Vérifier qu’un suppléant peut retrouver et comprendre la preuve."
+          ],
+          "outputs": [
+            "Registre des preuves",
+            "Documentation à jour",
+            "Accès contrôlés et transmissibles"
+          ],
+          "evidence": [
+            "Lien vers l’emplacement contrôlé",
+            "Validation du propriétaire",
+            "Test de recherche par un suppléant"
+          ],
+          "kpis": [
+            "Traçabilité : contrôles avec preuve retrouvée / contrôles clos.",
+            "Transmissibilité : services avec documentation relue par un suppléant / services critiques.",
+            "Hygiène : preuves revues sans secret exposé / preuves revues."
+          ],
+          "checks": [
+            "Le responsable et le suppléant sont identifiés.",
+            "La prochaine revue est datée et les actions en retard ont un propriétaire.",
+            "La preuve est consultable sans contenir de secret, de mot de passe ou de clé privée."
+          ],
+          "sheet": "10_Preuves",
+          "chapter": "Chapitres 2, 13 et 15",
+          "template": [
+            [
+              "Objet",
+              "Contrôle, service, identifiant et date"
+            ],
+            [
+              "Preuve",
+              "Type, emplacement, source et propriétaire"
+            ],
+            [
+              "Protection",
+              "Accès, masquage et conservation interne"
+            ],
+            [
+              "Validation",
+              "Vérificateur, résultat et commentaire"
+            ],
+            [
+              "Revue",
+              "Prochaine date, action et suppression prévue"
+            ]
+          ],
+          "example": "Exemple fictif : une preuve de revue de comptes contient l’identifiant du contrôle, la date, le résultat et la validation ; les secrets et contenus de coffre restent exclus.",
+          "level": "Intermédiaire",
+          "duration": "30 à 45 min",
+          "participants": "Responsable d’exploitation, contributeurs techniques et propriétaire du service pour la validation.",
+          "related": [
+            "T05",
+            "T09",
+            "M12"
+          ],
+          "mistakes": [
+            "Démarrer sans réunir ni vérifier : Registres et tickets ; Exports techniques et validations.",
+            "Multiplier les statuts ou les commentaires sans actualiser le responsable, la prochaine étape et l’échéance.",
+            "Clôturer sans rendre consultable cette preuve : Lien vers l’emplacement contrôlé."
+          ]
+        },
+        {
+          "id": "T11",
+          "title": "Anticiper capacité et fin de support",
+          "purpose": "Repérer avant l’incident les saturations, obsolescences et renouvellements nécessitant une décision.",
+          "trigger": "Revue mensuelle, croissance d’usage, avis éditeur ou projet de changement.",
+          "owner": "Responsable infrastructure",
+          "frequency": "Mensuelle ; revue trimestrielle du calendrier",
+          "inputs": [
+            "Mesures de capacité",
+            "Inventaire et versions",
+            "Contrats, support et prévisions d’usage"
+          ],
+          "steps": [
+            "Mesurer les ressources sur une période représentative.",
+            "Identifier les pics, contraintes et domaines de défaillance.",
+            "Recenser les fins de support et dépendances de migration.",
+            "Proposer optimisation, extension, renouvellement ou retrait.",
+            "Soumettre les décisions et vérifier le résultat après action."
+          ],
+          "outputs": [
+            "Calendrier de cycle de vie",
+            "Alertes de capacité",
+            "Décisions de renouvellement"
+          ],
+          "evidence": [
+            "Mesures datées",
+            "Analyse de tendance",
+            "Décision et test après action"
+          ],
+          "kpis": [
+            "Visibilité : actifs critiques avec mesure de capacité / actifs critiques.",
+            "Anticipation : fins de support avec décision avant l’échéance interne / fins de support recensées.",
+            "Résultat : actions de capacité avec nouvelle mesure / actions closes."
+          ],
+          "checks": [
+            "Le responsable et le suppléant sont identifiés.",
+            "La prochaine revue est datée et les actions en retard ont un propriétaire.",
+            "La preuve est consultable sans contenir de secret, de mot de passe ou de clé privée."
+          ],
+          "sheet": "02_Actifs",
+          "chapter": "Chapitres 4 et 13",
+          "template": [
+            [
+              "Actif",
+              "Service, ressource, version et propriétaire"
+            ],
+            [
+              "Mesure",
+              "Période, pic, moyenne, contrainte et source"
+            ],
+            [
+              "Échéance",
+              "Fin de support, contrat et dépendances"
+            ],
+            [
+              "Option",
+              "Optimiser, étendre, migrer ou retirer"
+            ],
+            [
+              "Suivi",
+              "Décision, responsable, coût, test et revue"
+            ]
+          ],
+          "example": "Exemple fictif : la capacité d’un hôte est examinée dans le scénario de perte d’un autre hôte, plutôt qu’à partir de la seule moyenne en fonctionnement normal.",
+          "level": "Essentiel",
+          "duration": "30 à 45 min",
+          "participants": "Responsable d’exploitation, contributeurs techniques et propriétaire du service pour la validation.",
+          "related": [
+            "T01",
+            "T08",
+            "D06"
+          ],
+          "mistakes": [
+            "Démarrer sans réunir ni vérifier : Mesures de capacité ; Inventaire et versions.",
+            "Multiplier les statuts ou les commentaires sans actualiser le responsable, la prochaine étape et l’échéance.",
+            "Clôturer sans rendre consultable cette preuve : Mesures datées."
+          ]
+        },
+        {
+          "id": "T12",
+          "title": "Industrialiser une automatisation contrôlée",
+          "purpose": "Automatiser une tâche répétable sans créer de nouveau compte tout-puissant ni de dépendance invisible.",
+          "trigger": "Tâche fréquente, contrôle manuel répétitif ou risque d’erreur opérationnelle.",
+          "owner": "Responsable automatisation avec propriétaire du service",
+          "frequency": "Revue à chaque version et trimestrielle des comptes techniques",
+          "inputs": [
+            "Procédure manuelle validée",
+            "Cas de test et critères d’arrêt",
+            "Compte technique, journalisation et propriétaire"
+          ],
+          "steps": [
+            "Documenter la procédure et les cas où elle ne doit pas s’exécuter.",
+            "Limiter les droits et les secrets au coffre approprié.",
+            "Tester sur un périmètre non critique avec jeu de données contrôlé.",
+            "Ajouter journal, alerte, arrêt sûr et possibilité de reprise manuelle.",
+            "Déployer progressivement et revoir les résultats."
+          ],
+          "outputs": [
+            "Automatisation documentée",
+            "Compte technique maîtrisé",
+            "Journal et plan de secours"
+          ],
+          "evidence": [
+            "Code ou configuration versionnés",
+            "Résultats de tests",
+            "Revue du propriétaire et des droits"
+          ],
+          "kpis": [
+            "Sécurité : automatisations avec compte et droits revus / automatisations actives.",
+            "Fiabilité : exécutions sans intervention corrective / exécutions, par automatisation.",
+            "Réversibilité : automatisations avec procédure manuelle testée / automatisations critiques."
+          ],
+          "checks": [
+            "Le responsable et le suppléant sont identifiés.",
+            "La prochaine revue est datée et les actions en retard ont un propriétaire.",
+            "La preuve est consultable sans contenir de secret, de mot de passe ou de clé privée."
+          ],
+          "sheet": "07_Changements",
+          "chapter": "Chapitre 13",
+          "template": [
+            [
+              "Usage",
+              "Tâche, service, propriétaire et fréquence"
+            ],
+            [
+              "Sécurité",
+              "Compte technique, droits, coffre et journaux"
+            ],
+            [
+              "Contrôles",
+              "Tests, critères d’arrêt, alerte et validation"
+            ],
+            [
+              "Secours",
+              "Procédure manuelle, reprise et suppléant"
+            ],
+            [
+              "Revue",
+              "Version, résultat, incident, action et date"
+            ]
+          ],
+          "example": "Exemple fictif : une automatisation de revue d’inventaire possède un compte en lecture seule, un journal d’exécution et une procédure manuelle si la source de données est indisponible.",
+          "level": "Avancé",
+          "duration": "45 à 60 min",
+          "participants": "Responsable d’exploitation, contributeurs techniques et propriétaire du service pour la validation.",
+          "related": [
+            "T07",
+            "T11",
+            "M11"
+          ],
+          "mistakes": [
+            "Démarrer sans réunir ni vérifier : Procédure manuelle validée ; Cas de test et critères d’arrêt.",
+            "Multiplier les statuts ou les commentaires sans actualiser le responsable, la prochaine étape et l’échéance.",
+            "Clôturer sans rendre consultable cette preuve : Code ou configuration versionnés."
+          ]
+        }
+      ],
+      "paths": [
+        {
+          "situation": "La sauvegarde réussit sans preuve de reprise",
+          "sequence": "T04 → T05 → T10",
+          "outcome": "Restauration mesurée, validation métier et preuves contrôlées."
+        },
+        {
+          "situation": "Un compte ou un poste doit être retiré",
+          "sequence": "T01 → T02 → T03",
+          "outcome": "Actifs, comptes, sessions et accès révoqués avec contrôle postérieur."
+        },
+        {
+          "situation": "Un changement touche un service critique",
+          "sequence": "T07 → T08 → T09",
+          "outcome": "Retour arrière testé, alertes utiles et réponse prête en cas d’échec."
+        },
+        {
+          "situation": "Les incidents techniques se répètent",
+          "sequence": "T09 → T06 → T11",
+          "outcome": "Causes documentées, vulnérabilités traitées et procédure ajustée."
+        }
+      ],
+      "methods": [
+        {
+          "name": "5 Pourquoi et Ishikawa",
+          "description": "Structurer l’analyse causale après rétablissement ; distinguer causes techniques, organisationnelles et fournisseurs.",
+          "tools": "T09, M03"
+        },
+        {
+          "name": "Pareto",
+          "description": "Identifier les catégories d’incidents ou d’échecs qui concentrent la charge, puis vérifier les causes avant d’automatiser.",
+          "tools": "T04, T08, T11"
+        },
+        {
+          "name": "PDCA",
+          "description": "Tester un changement ou une restauration, mesurer l’écart et ajuster la procédure avant généralisation.",
+          "tools": "T05, T07"
+        },
+        {
+          "name": "Kanban",
+          "description": "Limiter les interventions simultanées, rendre les blocages visibles et protéger les créneaux de vérification.",
+          "tools": "T07, T12"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "Preuve",
+          "definition": "Élément daté et consultable permettant à un tiers de vérifier le résultat, sans contenir de secret."
+        },
+        {
+          "term": "RTO",
+          "definition": "Durée cible de rétablissement d’un service après une interruption, validée avec le métier."
+        },
+        {
+          "term": "RPO",
+          "definition": "Perte de données maximale admissible exprimée dans le temps, validée avec le métier."
+        },
+        {
+          "term": "Mode dégradé",
+          "definition": "Organisation temporaire permettant de maintenir tout ou partie du service lorsque le fonctionnement normal est indisponible."
+        },
+        {
+          "term": "Responsable",
+          "definition": "Personne qui pilote le résultat et actualise le suivi ; elle peut déléguer l’exécution, pas la redevabilité."
+        },
+        {
+          "term": "Validateur",
+          "definition": "Personne habilitée à vérifier le résultat et la preuve avant clôture."
+        },
+        {
+          "term": "Risque résiduel",
+          "definition": "Niveau de risque restant après traitement, soumis à acceptation ou à une nouvelle action."
+        },
+        {
+          "term": "Réversibilité",
+          "definition": "Capacité à changer de solution ou de prestataire et à récupérer données, configurations et savoir-faire."
+        },
+        {
+          "term": "Hypercare",
+          "definition": "Période de surveillance renforcée après une bascule, avec critères de sortie explicites."
+        },
+        {
+          "term": "Runbook",
+          "definition": "Procédure opérationnelle testée décrivant déclenchement, étapes, contrôles, escalade et retour arrière."
+        }
+      ]
+    }
+  ]
+}
